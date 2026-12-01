@@ -609,16 +609,28 @@ Finding an Easter egg gives **free premium resources as a gift**: the same thing
 | **Codex secret page + lore chapter** | Story and real bee science |
 | **First finder** | Name carved into the world forever |
 
-**Reward size by difficulty and order**
-| Who | Royal Jelly |
-|---|---|
-| First finder in the world | Very large + free season pass + carved name |
-| First 100 finders | Large |
-| Later finders | Smaller (by then solutions spread online) |
-| Cooperative eggs | Every participant gets the full reward |
+**One winner only: first finder takes it, then the egg closes**
+- Each Easter egg can be found by **one player only** (or one group, for cooperative eggs).
+- The moment it is found, it **closes for everyone in the world**.
+- The winner gets the full reward: large Royal Jelly gift + free season pass + unique cosmetic + title + name carved into the world.
+
+**What happens when an egg closes**
+- A world message as a queen piping sound + short lore line: "The Perfect Hexagon has been found by Queen Amber's hive."
+- The place changes: a **monument** (carved comb, golden flower, statue) marks it with the finder's queen name forever.
+- Other players can still visit and read the story, but get no reward.
+
+**Always a new egg to hunt**
+- A **Hunt Board** in the hive shows how many eggs are open right now and how hard they are (no locations).
+- New eggs are released regularly (e.g. one small egg each week, one big egg each month, one legendary egg each season), so there is always something to search for.
+- Release times rotate across time zones so no region always has a head start.
+- Eggs not found for a long time get a new clue added (a lost bee story, a carving).
+
+**Technical: exactly one winner**
+- The claim is an **atomic server transaction** (Cloud Code with a write lock): the first valid claim wins; any later claim, even milliseconds after, gets "already found".
+- Server validates the real action (time, place, path, dance) before the claim counts.
+- Eggs are stored only on the server and downloaded when released, so data-miners can't find them early.
 
 **Rules**
-- Each egg rewards a player **once**.
 - Premium resources buy **only cosmetics and comfort**, so the no pay-to-win rule still holds.
 - Server-side checks (Cloud Code) confirm the real action: time, place, path, dance. Faked or replayed requests are rejected.
 - Rewards and amounts are set in Remote Config so they can be balanced without an update.
