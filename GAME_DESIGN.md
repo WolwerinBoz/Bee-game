@@ -822,3 +822,108 @@ winterSurvival= honeyStored * honeyWinterQuality
 - **Ally hives:** can share rare flower patches (diversity bonus).
 - **Easter eggs and codex:** discovering every flower's values fills science pages.
 - **Swarm Storm:** not affected (everyone equal).
+
+---
+
+## 18. Health and immunity
+
+Bees get sick like real bees. Players must **observe, diagnose and decide**, so health is another thinking system. Good food (section 17) is the base, but not enough on its own.
+
+### 18.1 Health meters
+```
+Hive health   ████████░░   overall, 0–100
+Mite load     ██░░░░░░░░   Varroa mites per 100 bees
+Immunity      ███████░░░   individual (food) + social (behaviour) + genetics (queen)
+Stress        ███░░░░░░░   hunger, cold, attacks, pesticides, crowding
+```
+
+### 18.2 Three layers of immunity (real bee science)
+
+| Layer | What it is | Built by |
+|---|---|---|
+| **Individual immunity** | Each bee's body defence | Protein, diversity, purity of food during larval stage (17.3) |
+| **Social immunity** | The colony defends itself together | Behaviours below + hive conditions |
+| **Genetic traits** | Inherited from the queen and her mates | Queen succession and mating flight location (section 5) |
+
+**Social immunity behaviours**
+
+| Behaviour | Effect | Real? |
+|---|---|---|
+| **Hygienic behaviour** | Workers sniff out sick/dead brood, uncap and remove it | Yes (genetic trait) |
+| **Grooming** | Bees bite mites off each other | Yes |
+| **Propolis envelope** | Resin coating inside the hive kills germs | Yes |
+| **Social fever** | Colony heats the brood nest to kill fungus (chalkbrood) | Yes |
+| **Undertaker bees** | Carry dead bees out | Yes |
+| **Sick bees leave** | Sick foragers fly away to die alone, protecting the hive | Yes |
+| **Guards** | Keep out robbers and wrong-scent bees carrying disease | Yes |
+
+### 18.3 Diseases and pests
+
+| Threat | Signs players can see | Spread | Danger |
+|---|---|---|---|
+| **Varroa mites** | Red-brown dots on bees (clearer in UV view), mites in drone cells | Drifting, robbing, shared flowers | High: weakens bees, carries viruses |
+| **Deformed wing virus** (from mites) | Crumpled wings, bees that can't fly | Mites | High |
+| **Nosema** (gut parasite) | Weak foragers, brown spots at entrance | Dirty comb, bad winter food | Medium |
+| **Chalkbrood** (fungus) | White, chalk-like dead larvae at entrance | Cold, damp hive | Low–medium |
+| **European foulbrood** | Twisted, yellowish larvae | Robbing, drifting | Medium |
+| **American foulbrood** | Sunken, holed cappings, ropey brown dead larvae | Robbing a sick hive | **Severe**, very contagious |
+| **Wax moth** | Webbing and tunnels in empty comb | Weak hives | Medium |
+| **Small hive beetle** | Slimy comb, spoiled honey | Weak hives | Medium |
+| **Pesticide poisoning** | Twitching bees, bees lost on the way home, wrong dances | Sprayed crops | Medium–high |
+| **Dysentery** | Dirty comb in winter | Honeydew or poor winter honey | Medium |
+| **Chilled brood** | Dead brood at nest edges | Too few nurses in cold | Low |
+
+**No "disease name" pop-ups.** Players see signs and must **diagnose** them, using the codex disease pages (filled in as they discover each one).
+
+### 18.4 What players can do (natural methods)
+
+| Action | Helps against | Cost |
+|---|---|---|
+| **Collect resin (propolis)** | All germs, wax moth | Foragers used for resin, not nectar |
+| **Brood break** (queen pauses laying) | Varroa (mites can't breed) | Slower growth for a while |
+| **Drone comb trap** | Varroa (mites prefer drone cells); remove the capped drone comb | Wax + drones lost |
+| **Remove infected comb** | Foulbrood, chalkbrood, wax moth | Wax + brood lost |
+| **Heat the hive (social fever)** | Chalkbrood | Honey burned |
+| **Improve food** | Everything (immunity base) | Better flowers may be far or contested |
+| **Reduce entrance** | Robbers, beetles, wax moth | Slower traffic |
+| **Quarantine** (pause visits with allies, no robbing) | Stops spreading | Lose trading and help for a while |
+| **Requeen** with hygienic/grooming traits | Long-term resistance | Succession cost (section 5) |
+| **Swarm** | Varroa (natural brood break, mites stay behind) | Workers leave |
+
+### 18.5 How disease spreads between hives
+- **Robbing a sick hive brings the disease home.** Weak hives are easy to rob but may be infected – a real risk vs. reward choice.
+- **Drifting** bees and **shared flowers** spread mites.
+- **Ally hives** can catch your disease; quarantine protects them.
+- An infected hive's **colony scent changes** slightly; experienced guards (high immunity) may refuse its bees.
+
+### 18.6 Genetics
+Queens carry two inherited health traits: **hygienic** and **grooming** (0–100%).
+- Daughter queen = old queen's traits mixed with the drones she mates with on her mating flight.
+- Mating near **healthy, hygienic hives** raises the chance of resistant daughters.
+- Over many successions, players can **breed a resistant line** (like real bee breeders).
+
+### 18.7 Fair and healthy for players
+- Diseases grow **slowly**; there are always early signs and push alerts ("Your foragers look weak").
+- **No hive dies from disease while you are offline without warning.** Severe cases pause at a critical level until the player acts (or 7 real days pass).
+- Even severe American foulbrood can be beaten (remove comb, requeen, quarantine); if a hive is lost, the **legacy rule** (section 6) lets you continue as an ally hive.
+- No item, purchase or Royal Jelly can buy health or cures (no pay-to-win).
+
+### 18.8 Formulas (first version)
+```js
+immunity = 0.4*individual + 0.35*social + 0.25*genetic
+individual = generation.immunity              // from food, section 17.7
+social = 0.3*hygienic + 0.25*grooming + 0.25*propolisLevel + 0.2*nurseRatio
+
+miteGrowthPerDay = mites * 0.02 * (broodPresent ? 1 : 0.2) * (1 - 0.5*grooming)
+diseaseChance    = exposure * (1 - immunity) * (1 + stress)
+hiveHealth       = 100 - (miteLoad*k1 + activeDiseases*k2 + stress*k3) + immunity*k4
+```
+
+### 18.9 Ties to other systems
+- **Food (17):** base of individual immunity; pesticides lower purity and dance accuracy.
+- **Queen succession (5):** genetics of resistance.
+- **Rivals (4):** robbing risks disease; a sick neighbour is a threat.
+- **Allies (6):** share propolis-rich patches; help each other recover.
+- **Easter eggs (15):** e.g. a hidden ancient hive with perfect propolis that never got sick.
+- **Codex:** disease science pages unlocked by correct diagnosis.
+- **Swarm Storm (13):** not affected (equal start).
