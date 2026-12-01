@@ -1672,3 +1672,141 @@ Day 42: they finally become foragers and bring food back
 | Realistic flight feel (wind, load, warm-up, rain hits) | ✅ Yes, with a tuned flight model |
 | Realistic hive heat, honey drying, food demand | ✅ Yes, as zone/number models |
 | Full scientific aerodynamics and fluid simulation | ❌ No (not even big PC games do this in real time) |
+
+---
+
+## 30. Bee sound and vibration language
+
+Real bees are almost deaf to sound in the air. They **feel vibrations through the comb with their legs** and sense air movement close by with their **antennae**. The game uses this: sounds are heard **and felt** (phone vibration).
+
+### 30.1 Signals (all real)
+| Signal | Who | Real meaning | In the game | Felt as (haptic) |
+|---|---|---|---|---|
+| **Contented hum** | Whole colony | Normal, calm | Background hive sound; its pitch tells hive mood | Soft steady buzz |
+| **Fanning hum** | Fanners | Cooling, drying, spreading scent | Louder on hot days, near entrance | Low steady pulse |
+| **Queen piping (tooting)** | New queen | "I'm here" before swarming / succession | Succession is starting (section 5) | Long pulses: toooot – toot – toot |
+| **Quacking** | Queens still in their cells | Answer to tooting | Shows how many rival queens are inside | Short low "quack" bursts |
+| **Worker piping** | Scouts | "Get ready to fly" before a swarm leaves | Swarm will move soon | Rising high pulses |
+| **Stop signal** | Any worker | Short buzz + head-butt: "stop dancing, danger there" | Warning about a danced location (section 14) | One sharp short buzz |
+| **Shaking (vibration) signal** | Workers | "Get active" | Wake up / more work needed | Rapid shaking burst |
+| **Tremble dance** | Foragers | "Need more receivers" | Help / bottleneck | Irregular trembling |
+| **Waggle buzz** | Dancer | Sound during the waggle run | Helps followers read the dance; buzz length = distance | Rhythmic buzz bursts |
+| **Alarm roar** | Guards | Hive under attack | Loud rising hum across the hive | Strong pulsing |
+| **Queenless roar** | Whole colony | The queen is lost (real, a distinct mournful sound) | Your queen died: act fast (emergency queen) | Uneven low moan |
+| **Hissing** | Colony | Defensive hiss at a predator (some bee species) | Unlockable trait for defence | Short hiss burst |
+| **Cold silence** | Winter cluster | Quiet, slow hum | Hive is conserving energy | Very faint |
+
+### 30.2 How the player experiences sound
+- **3D spatial sound:** signals come from where they happen in the hive or outside.
+- **Through the comb:** inside the hive, vibrations are clearer when your bee **stands on the comb**; in flight you only hear nearby sounds.
+- **Haptics:** each signal has its own vibration pattern; players learn to recognise them without looking.
+- **Hive mood by ear:** an experienced player can tell from the hum whether the hive is calm, hot, hungry, queenless or under attack.
+- **No text labels.** Unknown sounds show nothing; the codex page fills in when the player first identifies a signal correctly.
+
+---
+
+## 31. Smell (pheromone and scent) system
+
+Bees live in a world of smells. **Smell is how they recognise home, find flowers, warn, and follow each other.**
+
+### 31.1 Bee pheromones (real)
+| Pheromone | Source | Real meaning | In the game |
+|---|---|---|---|
+| **Queen scent** (queen mandibular pheromone) | Queen, spread by attendants | "The queen is here and healthy"; keeps the colony calm and stops workers laying eggs | Strong = calm, united hive; fading = queen old, ill or missing (succession, laying workers) |
+| **Queen sex pheromone** | Virgin queen in flight | Attracts drones | Drones follow it in the mating chase (section 22) |
+| **Nasonov scent** (lemony) | Workers fanning with raised abdomen | "Home is here / follow me" | Leads bees to the entrance, a swarm cluster, a water source; players use it to guide others |
+| **Alarm pheromone** (smells like banana) | Sting gland | "Attack here!" | Calls guards; marks the attacker; other players smell it nearby |
+| **Second alarm scent** | Mandibles (bite) | "Intruder / go away" | Marks robbers and small pests |
+| **Brood pheromone** | Larvae | "Feed us" and how many larvae there are | Tells nurses where to go; strong brood scent keeps young bees nursing longer |
+| **Young larva scent** | Hungry young larvae | "Hungry!" | Smell of neglected brood = too few nurses |
+| **Forager scent** | Older foragers | Slows young bees from becoming foragers too early | Balance signal between jobs (section 27) |
+| **Footprint marks** | Bees' feet on flowers | "Someone was just here" | **Recently visited flowers smell used → nectar likely empty**, skip them (real) |
+| **Colony scent** | Wax, food, bodies of the colony | "We are family" | Guards check it at the entrance (section 4) |
+| **Drone gathering scent** | Drones at DCAs | Marks drone congregation areas | Helps find DCAs |
+
+### 31.2 Other smells in the world
+| Smell | Tells the player |
+|---|---|
+| **Flower scents** (each species different) | Flower type and how fresh the nectar is; bees **learn** scents linked to good food |
+| **Smoke** | Fire nearby (section 20); real bees gorge on honey when smelling smoke |
+| **Rain / wet earth** | Rain coming |
+| **Chemical / pesticide** | Sprayed field: danger |
+| **Predator scents** | Hornet, wasp, ant trail, skunk, mouse |
+| **Disease smell** | Sick or dead brood (e.g. foulbrood smells foul); hygienic bees detect it first |
+| **Rival colony scent** | Foreign bees nearby, robbers |
+| **Resin** | Good propolis trees |
+| **Water / damp** | Water sources, damp hive (mould risk) |
+| **Honey smell** | Open honey: attracts robbers, wasps, bears |
+
+### 31.3 How smells behave
+- **Wind carries scent** as a **plume**: strong near the source, spreading and weaker downwind.
+- Finding the source = flying **upwind in zig-zags** (real insect behaviour).
+- Scents **fade over time**: alarm fades fast, footprint marks fade after a while, colony scent lasts.
+- **Rain washes scents away**; heat makes them spread faster; still air keeps them in one place.
+- Scents **mix**: the hive smell is a combination; experienced players notice small changes (e.g. disease, queen scent fading).
+
+---
+
+## 32. How smell and sound reach the player
+
+A phone can't produce smells, so the game **translates smell into sight, touch and sound** – without text labels.
+
+### 32.1 Antenna sense (main smell interface)
+```
+   ╲  left antenna             right antenna  ╱
+    ╲  (bends toward scent)   (bends less)   ╱
+     ●───────────────── BEE ────────────────●
+```
+- Two **antennae at the top corners of the screen** move toward smells.
+- **Stronger bend = stronger smell.**
+- **Left vs right difference = direction** (real bees compare both antennae). Turn until both are equal and you face the source.
+- Antenna **tip colour/pattern** changes by scent family (food, alarm, home, danger, unknown).
+
+### 32.2 Scent view (like UV view)
+- A toggle mode where scents become **visible plumes and trails**, drifting with the wind.
+- Each scent family has a **colour + particle shape** (so colour-blind players can tell them apart):
+  | Family | Look |
+  |---|---|
+  | Flower / food | Soft petals of colour (each species its own tint) |
+  | Home (Nasonov, colony) | Warm golden ribbons |
+  | Alarm | Sharp red sparks |
+  | Danger (predator, smoke, pesticide) | Dark spiky smoke |
+  | Queen | Calm glowing haze through the hive |
+  | Brood / hunger | Pulsing small dots |
+  | Unknown (not learned yet) | Grey fog |
+- Scent view costs a little focus: you fly slower while using it (like a bee stopping to sniff).
+
+### 32.3 Learning smells (thinking)
+- At first, most scents are **grey "unknown"**.
+- A scent becomes recognised when the player **links it with what happened**: e.g. smelled a scent → found nectar = learned "clover". This is how real bees learn (smell + reward).
+- Learned scents get their family look and a codex page.
+- Wrong guesses cost: following an unknown sweet smell might lead to a crab spider's flower.
+
+### 32.4 Touch and sound
+- **Haptics** for vibration signals (section 30) and strong smells (a short pulse when hitting an alarm plume).
+- **Sound layers:** hive hum, flower buzz zones, wind; signals in 3D space.
+- **Hive mood ring:** the hive's overall smell and hum shown as a subtle glow at the entrance – calm gold, alarm red, queenless grey. No words.
+
+### 32.5 Player-to-player smell signals
+Players can **release scents** (as bees really do):
+| Release | Effect for others |
+|---|---|
+| **Nasonov** | "Follow me / home is here" trail others can follow |
+| **Alarm** | Marks a danger spot or attacker for nearby bees |
+| **Footprint** | Automatic on every flower you visit: tells others it was just used |
+These work together with dances (section 14) as the only way to communicate.
+
+### 32.6 Accessibility
+- All signals have **two of three channels** (sight, touch, sound), so players who can't hear or feel vibration still get them.
+- Optional **accessibility icons** (shapes, not words) for players who need them.
+- Haptic strength and scent-view brightness adjustable.
+
+### 32.7 Technical
+| Part | How |
+|---|---|
+| Scent plumes | Unity particle systems driven by the shared wind field |
+| Scent data | Each scent = type, position, strength, time; nearby scents synced from the server so other players' alarm and Nasonov trails appear |
+| Fading | Strength decays over time; rain and wind change decay |
+| Antenna UI | Compares scent strength at two points either side of the bee's head |
+| Sound | 3D spatial audio; signal sounds as short layered clips |
+| Haptics | iOS Core Haptics / Android vibration patterns through a haptics plugin |
