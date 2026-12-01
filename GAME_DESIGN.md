@@ -674,7 +674,7 @@ Players who solve it get a better hive site (more flowers nearby). Players who s
 | Scout | Decoding 20 dances correctly | Far zones |
 | Navigator | Flying cloudy-day routes without help | Mountain, hidden valleys |
 | Scholar | Completing codex science pages | Secret lore areas |
-| Sage | Finding 3 Easter eggs | Ancient Hive area, Sage title |
+| Sage | Finding 1 open Easter egg, **or** solving 3 closed egg puzzles (no prize, but counts for the tier) | Ancient Hive area, Sage title |
 
 Tiers come from **skill and knowledge, never from money or play time**.
 
