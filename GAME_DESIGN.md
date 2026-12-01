@@ -159,9 +159,7 @@ Ally hive founded (type "ally", AI-controlled, relation locked at +100)
 - **Gain:** a new queen with new traits from her mating flight, plus a permanent ally.
 
 ### New queen traits
-On her mating flight she mates with drones from nearby hives, and her traits are mixed from them:
-- Mating near **friendly** hives gives a better chance of gentle, disease-resistant bees.
-- Mating near **rival** hives gives a better chance of aggressive, strong-guard bees.
+On her mating flight she mates with drones from other players' hives, and her traits are mixed from them. The full multiplayer mating system is in **section 22**.
 
 ---
 
@@ -225,7 +223,7 @@ Relation is locked friendly; **bond** grows as you help each other.
 ### Something new every day
 | When | What |
 |---|---|
-| Daily | New blooms, weather forecast, morning report, a wandering visitor, 3 optional daily tasks |
+| Daily | New blooms, weather signs to read (section 20), morning report, a wandering visitor, 3 optional daily tasks |
 | Weekly | Hornet invasion (everyone defends), super bloom, big storm, weekly leaderboard |
 | Seasons | 1 season = 1 real week (1 year = 1 month). Spring growth/swarms, summer peak and patch fights, autumn scarcity/raids, winter survival |
 | Always | Hive works while you are away; ally hives send messages |
@@ -1021,3 +1019,180 @@ heatBallKill  = guardsNearby >= 20 && energy > threshold
 - **Allies (6):** send guards in hornet attacks.
 - **Codex:** each predator gets a science page after first encounter and first escape.
 - **Swarm Storm (13):** hornets, webs, birds and frogs as arena dangers.
+
+
+---
+
+## 20. Weather and natural disasters
+
+### 20.1 Weather
+| Weather | Effect on bees |
+|---|---|
+| **Sunny, warm (18–30 °C)** | Best foraging; sun compass works perfectly |
+| **Cloudy** | Harder navigation (only patches of blue sky give polarized light) |
+| **Cold (< 12 °C)** | Bees must warm their flight muscles by shivering before take-off; foraging slows; below ~10 °C almost no flying |
+| **Hot (> 35 °C)** | Bees fetch water and fan to cool the hive; less foraging; comb can soften in exposed sites |
+| **Wind** | Pushes you off course, costs energy; strong wind = bees stay home |
+| **Rain** | Wet wings, no foraging; nectar washed out of flowers |
+| **Fog / morning dew** | Short visibility; reveals spider webs |
+| **Humidity** | Slows honey drying (nectar → honey takes longer) |
+| **Thunder / pressure drop** | Bees become restless and defensive before storms (guards more aggressive) |
+
+### 20.2 No forecast screen – read nature
+There is **no weather forecast UI**. Players learn the signs (and the codex teaches them once discovered):
+- Cloud shapes and how fast they move.
+- Swallows flying low, flowers closing early, dew missing in the morning.
+- Bees in the hive becoming restless (pressure dropping).
+- Wind direction changes, smell of rain or smoke.
+Correctly reading signs lets you forage hard before rain, or prepare before a disaster.
+
+### 20.3 Natural disasters
+| Disaster | Signs before | Damage | After (the world changes) |
+|---|---|---|---|
+| **Thunderstorm / lightning** | Dark towers of cloud, pressure drop | Lightning hits **tall lone trees**; flying bees caught out die | Split trees become new hive cavities |
+| **Strong storm** | Rising wind for hours | **Dead or weak trees fall**, branches break, flowers flattened | Fallen logs, new open clearings |
+| **Flood** | Days of rain, river rising | Hives **low near water** are flooded; meadows under water | Fertile soil, big wildflower bloom next season |
+| **Wildfire** | Long drought, dry grass, smoke smell | Burns a zone; hives in dry grassland/forest edge at risk | **Fireweed** and other pioneer flowers bloom on burnt land (real) |
+| **Drought** | Weeks without rain, wilting plants | Very little nectar; water is far | Deep-rooted flowers become precious |
+| **Heat wave** | Several very hot days | Comb melts in **thin, sun-facing** cavities; brood dies | – |
+| **Late frost** | Clear, still, cold spring night | Kills **fruit blossoms** and early flowers | Short nectar gap |
+| **Hail** | Green-dark sky, sudden cold wind | Kills flying bees, shreds flowers | – |
+| **Long hard winter** | Early cold, heavy snow | Hives with low honey or poor insulation starve or freeze | – |
+| **Human activity** | Machine noise, smell | Lawn mowing removes flowers, spraying day poisons a field, tree felling destroys a hive site | New fields planted, gardens change |
+
+### 20.4 Fair for players
+- Every disaster has **natural warning signs** at least several in-game hours before (and a push alert for major ones, e.g. "Smoke in the air near your hive").
+- Damage depends on the **hive site** (section 21) and preparation, not luck alone.
+- If a hive site is destroyed, **the colony escapes as a swarm** (bees really do this, called absconding) and must find a new home with what honey they can carry. Not game over.
+- Protected winter reserve (R3) and offline protection still apply; total loss while offline is impossible.
+
+---
+
+## 21. Hive site selection (player thinking, no tips)
+
+Choosing a home is one of the most important decisions. **The game never shows a safety rating.** Players must inspect the site and reason about risks.
+
+### 21.1 What makes a site good or bad (hidden values)
+| Factor | Good | Bad | Real science |
+|---|---|---|---|
+| **Cavity volume** | ~40 litres | Too small (swarms early, little honey) / too big (hard to heat) | Real bees prefer ~40 L |
+| **Entrance size** | Small (~15 cm²) | Large (hard to defend, cold) | Yes |
+| **Entrance height** | High (several metres) | Near the ground (ants, skunks, frogs, flood) | Yes |
+| **Entrance direction** | Facing morning sun (south/south-east in the north hemisphere) | Facing cold wind | Yes |
+| **Dryness** | Dry inside | Damp (chalkbrood, mould) | Yes |
+| **Tree health** | Thick, living tree | Dead or rotten tree (falls in storms, woodpeckers) | – |
+| **Exposure** | Sheltered among other trees | Tall lone tree (lightning), open sun (heat) | – |
+| **Ground** | Higher ground | Low river bank (flood) | – |
+| **Surroundings** | Mixed flowers, water nearby | Dry grassland (fire), sprayed farm (pesticide), hornet zone | – |
+| **Neighbours** | Friendly hives near | Rival hives near (robbing), bear territory | – |
+
+### 21.2 How players find out – only by observing
+| Clue in the world | What a thinking player concludes |
+|---|---|
+| Water lines, mud and drift wood on the trunk | Floods reach here |
+| Burnt bark, black stumps | Fire has been here |
+| Claw marks, broken old comb on the ground | Bear territory |
+| Woodpecker holes, fungus, bare branches | Tree is dying |
+| Moss on one side, bent tree shape | Direction of wind and damp |
+| Ant trails on the trunk | Ant raids likely |
+| A single tall tree on a hill | Lightning risk |
+| Dry yellow grass all around | Fire risk in summer |
+| Lots of birds perching nearby | Bird hunting area |
+| Smell of chemicals on the wind | Sprayed farm nearby |
+| Inside: measure the cavity by walking it (like real scouts) | Volume, dryness, entrance size |
+
+### 21.3 Choosing (scout democracy, like real bees)
+- Scouts (you and AI scouts) inspect several sites and **dance for them** in the swarm.
+- Better dances (more waggles) recruit more scouts; when enough agree, the swarm moves.
+- The player can visit each site, check clues, and **dance for the site they believe is best**.
+- Risk vs. reward: a great flower location may be on a flood plain; a safe high cliff may be far from flowers.
+
+### 21.4 Where it applies
+- **Entry trial** (section 16): first hive site.
+- **Swarming:** ally hives choose sites the same way (AI uses the hidden values plus some randomness).
+- **After disasters:** absconding colonies must choose again.
+- **Moving:** a player may move their hive once per game year by swarming to a new site (costs honey and bees).
+
+---
+
+## 22. Multiplayer queen mating
+
+The queen's mating flight is a **multiplayer event**: other players' drones compete to mate with her, and the hives involved become **family (friendly)**.
+
+### 22.1 Real biology used
+- A new queen flies out **5–6 days after hatching**, only in **warm, calm, sunny weather**.
+- She flies to a **drone congregation area (DCA)**: a fixed spot in the sky where drones from many hives gather.
+- She mates with **10–20 drones** from different hives, then never mates again.
+- Drones die after mating.
+- If bad weather stops her for about 3 weeks, she can only lay drone eggs (a failed queen).
+
+### 22.2 The flow
+```
+New queen hatches
+   → 5–6 days: wait for good weather (player reads weather signs)
+   → player chooses a DCA (DCAs are found by exploring)
+   → server announces the flight to nearby players
+   → 20-minute gathering window: eligible hives send drones
+   → mating flight (drone chase)
+   → 10–20 drones selected → genes mixed → queen returns
+   → kin bond: all father hives become friendly with the queen's hive
+```
+
+### 22.3 Notification
+- Players whose hives are within flight range of that DCA get a push alert and an in-world sign (drones in their hive become restless and buzz at the entrance):
+  "A young queen is flying to the Old Oak gathering place."
+- No text chat; just this system notice.
+- Players can set **"Let my drones fly to matings"** (on/off) so offline hives can take part automatically.
+
+### 22.4 Minimum requirements for drones
+Only drones from hives that pass the **minimum standards** may join. Checked on the server:
+
+| Requirement | Minimum (first version) | Why |
+|---|---|---|
+| **Drone energy** | Drones well fed (hive Energy ≥ 50%) | Weak drones can't keep up with the queen |
+| **Hive health** | ≥ 60 and no active foulbrood | Stops spreading disease through mating |
+| **Mite load** | Below threshold | Mites spread viruses |
+| **Immunity** | ≥ 50 | Keeps the gene pool healthy |
+| **Genes** | Hygienic or grooming trait ≥ 30%, and **not closely related** to the queen | Prevents weak lines and inbreeding |
+| **Drones available** | Hive has drones (spring–summer only) | Real seasonality |
+
+The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but never lower them below the base.
+
+### 22.5 The drone chase
+- **Online players** can fly one of their drones in the chase: a short, fast flight following the queen high in the air, dodging birds and other drones.
+- **Offline hives** send drones automatically; their chance is based on drone energy and health.
+- The 10–20 winners are chosen by **speed, energy and fitness**, with a limit of **max 3 drones from one hive** so the queen gets genetic variety.
+- Bad weather or a bird attack can end the flight early (fewer mates, weaker queen).
+
+### 22.6 Results
+**For the queen's hive**
+- The new queen's traits = old queen line + mixed traits from all father hives (hygienic, grooming, gentleness, laying rate, foraging drive).
+- More fathers = more genetic diversity = better colony health (real).
+- The family tree shows every father hive.
+
+**For father hives**
+- **Kin bond** with the queen's hive (see 22.7).
+- Their line appears in the family tree.
+- Codex progress and a small honey gift from the queen's hive when her first workers hatch.
+- They lose the drones that mated (drones die), a small real cost.
+
+### 22.7 Kin bond = friendly
+- All father hives and the queen's hive become **friendly while that queen lives** (relation locked at +60 minimum).
+- **They cannot attack each other** (no patch fights, no raids) during the bond.
+- Kin hives can trade, share flower dances, and defend each other.
+- **Mating as peace:** two rival hives can end a rivalry when one's drones father the other's queen.
+- When the queen dies or is replaced, the bond fades slowly back to normal relations (unless the players keep it friendly).
+
+### 22.8 Anti-abuse
+- Each queen mates **once in her life**; mating flights can't be spammed.
+- A hive can be in at most **5 active kin bonds** at once, so no player becomes "friends with everyone" to avoid all attacks.
+- Max 3 drones per hive per flight.
+- All requirements, chase results and gene mixing are decided on the server.
+- No purchase affects drones, mating or genes.
+
+### 22.9 Ties to other systems
+- **Weather (20):** flight only in good weather; reading signs is key.
+- **Health (18):** healthy hives can father queens; sick hives are excluded.
+- **Food (17):** well-fed drones fly faster.
+- **Relations (4):** mating creates friendships and can end rivalries.
+- **Easter eggs (15):** a legendary DCA hidden on the mountain, found only by following drones at the right time.
