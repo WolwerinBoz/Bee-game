@@ -517,3 +517,88 @@ A **separate, short, real-time match** next to the persistent world. Everyone st
 | Event schedule | Remote Config + Triggers |
 
 Alternative: Unity Netcode for GameObjects + a managed server host (e.g. Edgegap).
+
+---
+
+## 14. Feel like a real bee
+
+### 14.1 Communication only by dancing
+There is **no text chat and no voice chat** anywhere in the game. Players talk the way real bees do.
+
+| Signal | Real bee meaning | In the game |
+|---|---|---|
+| **Waggle dance** | "Food is there": angle = direction relative to the sun, waggle length = distance | Share a flower patch location. Others must read it and fly the direction themselves |
+| **Round dance** | "Food is close to the hive" | Something good nearby |
+| **Tremble dance** | "We need more receivers, too much nectar" | "Come help me / I need help" |
+| **Stop signal** (head-butt + buzz) | "Danger at that place" | Warn about a predator or rival at the danced location |
+| **Shaking signal** | "Get active" | Wake up / "let's go" |
+| **Fanning + scent (Nasonov)** | "Home is here, follow me" | Lead players to a place; leaves a scent trail |
+| **Food sharing (trophallaxis)** | Bees feed each other mouth to mouth | Gift nectar/honey; how friendship and trust are shown |
+| **Threat posture** (wings up, stinger raised) | "Stay away" | Warning to a rival before a fight |
+| **Queen piping** | Queens "toot" before swarming | Heard across the hive when succession starts |
+
+**How dancing works**
+- Performed on the comb (or on a flower/branch outside) with simple swipe and hold gestures.
+- The **waggle dance is real**: direction is relative to the **sun's position at that moment**, so a dance done in the morning points differently from one done in the afternoon. Players learn to read it.
+- **Dance memory:** recently seen dances can be replayed from the comb, like real bees following a dancer.
+- **Learning curve:** new players get a gentle hint arrow that fades over the first days and can be turned off. Experienced players read dances without any help.
+- Works the same with friends, ally hives, rivals and squads in Swarm Storm (short combat dances: tremble = help, stop = danger, waggle = go there).
+
+**Extra benefit:** no chat means no insults, spam or strangers messaging children, which helps safety and age ratings.
+
+### 14.2 Senses and navigation
+| Sense | In the game |
+|---|---|
+| **UV vision** | Switch view: flowers show hidden UV nectar guides, rare flowers glow differently |
+| **Sun compass** | Navigation by the sun; on cloudy days it's harder (polarized-light patches of blue sky help) |
+| **Smell** | Scent trails, colony scent at entrances, flower scent drifting with the wind |
+| **Landmarks** | No GPS minimap outside the hive. You remember trees, rocks, ponds. A "memory map" fills in slowly from what you have flown and what dances told you |
+| **Vibration and sound** | Wing buzz, queen piping, danger buzz felt through the comb (phone vibration) |
+| **Compound eye view** | Optional subtle lens effect and wide field of view |
+
+### 14.3 Body and physics
+- Wind pushes you; rain grounds you; cold slows your wing muscles until you warm up by shivering.
+- Carrying nectar makes you heavier and slower.
+- Pollen sticks to you and is packed into pollen baskets on your legs.
+- Your wings fray with age; an old forager flies slower.
+
+---
+
+## 15. Easter eggs (very hard to find)
+
+Goal: secrets that players spend months on and talk about outside the game. Rewards are **only cosmetic, titles and lore**, never power.
+
+### Design rules
+1. **Built on real bee science**, so curious players learn and real knowledge is the key.
+2. **No markers, no hints in the UI.** Clues are hidden in the world, lore, and lost bees' stories.
+3. **Some need cooperation** between players who can only talk by dancing.
+4. **Stored server-side:** triggers checked by Cloud Code; reward assets downloaded only when found, so data-miners can't spoil them by reading the app files.
+5. **Rotated:** some eggs change every year; one "eternal" secret never changes.
+
+### Examples
+| Easter egg | How to find it |
+|---|---|
+| **The Scientist's Notebook** | A tiny notebook in the old greenhouse belongs to a researcher who decoded the bee dance. Reading it needs UV vision at noon. Reward: "Dance Reader" title, golden dance trail |
+| **The Perfect Hexagon** | Visit six specific flowers in an exact hexagon path, each side the same length, in one flight without landing. Reward: secret comb pattern |
+| **Solstice Sunrise** | On the real summer solstice, perform a waggle dance on the mountain peak at in-game sunrise pointing at the sun. A hidden valley appears for one day |
+| **The Silent Field mystery** | Follow clues from lost bees across a season to discover what happened there. Solving it unlocks a lore chapter and memorial decoration |
+| **Fibonacci Sunflower** | A giant sunflower where landing on seeds in the Fibonacci order (1, 1, 2, 3, 5, 8…) opens a secret nectar chamber |
+| **Ancient Hive** | Deep in the hollow oak, hieroglyph-like carvings show an ancient beekeeping story. Matching the symbols with dances reveals a crown |
+| **Six Hives Dance** | Six players from six **different** hives must dance the same waggle dance at the same flower at the same moment, without chat. Reward: shared title for all six |
+| **Moonlight Bee** | One night per real month (full moon), a rare night-flying bee appears. Following its dance leads to the golden night flower |
+| **The Eternal Secret** | Never changes, never announced. A chain of 7 clues across all zones and seasons. First finder's queen name is carved into the world forever |
+
+### Discovery chain
+```
+Lore fragment (lost bee story, carving, notebook page)
+   → hint to a place / time / dance
+   → real-world bee knowledge needed to understand it
+   → precise action (path, dance, time, cooperation)
+   → server checks → reward + codex "secret page"
+```
+
+### Rewards
+- Unique cosmetics that can't be bought (status symbol).
+- Titles shown next to queen name.
+- Secret codex pages and lore chapters.
+- "First finder" recognition carved into the world.
