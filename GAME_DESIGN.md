@@ -1810,3 +1810,67 @@ These work together with dances (section 14) as the only way to communicate.
 | Antenna UI | Compares scent strength at two points either side of the bee's head |
 | Sound | 3D spatial audio; signal sounds as short layered clips |
 | Haptics | iOS Core Haptics / Android vibration patterns through a haptics plugin |
+
+---
+
+## 33. Single-bee adventures
+
+The colony runs itself (section 27), but the player can **become one bee at a time** for adventures. Every adventure is risky: **the bee can die**, and the colony feels the result.
+
+### 33.1 Rules
+- **One bee at a time.** While you play her, the colony keeps working automatically.
+- **Real age limits:** you can only pick a bee old enough for the job (a 5-day-old nurse can't forage).
+- **Each bee is an individual** with stats from her generation (food, section 17), age, wing wear and experience.
+  - Young forager: strong wings, doesn't know the area.
+  - Old forager: knows routes and dances well, frayed wings, slower, less energy.
+- **Permadeath:** if she dies, she's gone. You return to the hive and can choose another bee.
+- **Bee journal:** every bee you played gets a short story ("Bee 3412 found the Crystal Meadow and died to a dragonfly on her 9th flight"). Bees that survive many adventures become **Veterans** with a title.
+
+### 33.2 How adventures start
+| Start | Example |
+|---|---|
+| **Player chooses** | Pick a scout and explore the fog |
+| **Hive signals a need** (sound, smell, mood – no text) | Hungry brood smell → pollen run; hot hive hum → water run |
+| **World event** | Alarm roar → guard defence; queen piping → mating flight; smoke smell → escape |
+| **Discovery** | A strange scent, a lost bee, a carving → mystery trail |
+
+### 33.3 Adventures
+| Adventure | Bee | Goal | Dangers | Reward |
+|---|---|---|---|---|
+| **Scout expedition** | Scout (forager age) | Explore fog of war, find flowers, water, resin; come back and **dance** to share | Predators, getting lost, weather, energy | Map, new patches, codex |
+| **Foraging run** | Forager | Bring a full load of a chosen resource | Crab spiders, birds, wind, competition | Food, flower learning |
+| **Long-range expedition** | Experienced forager | Reach a far zone (mountain meadow) and return | Energy limit, cold, storms | Rare flowers, Easter egg clues |
+| **Water run (heat wave)** | Water carrier | Bring water before the brood overheats (timer = hive temperature) | Frogs, dragonflies, drowning, heat | Saves brood |
+| **Resin quest** | Resin forager | Find a special resin tree during a disease outbreak | Hornet zone, far trees | Strong propolis, health boost |
+| **House hunting** | Scout (swarm) | Inspect possible hive sites, read the clues, **dance for the best one** | Wrong choice = dangerous home | New hive site |
+| **Swarm guide** | Scout | Lead the swarm to the chosen home using a Nasonov trail | Wind, birds, rivals' territory | Successful move |
+| **Queen's mating flight** | **The queen herself** | Fly to the gathering place, survive the drone chase, **find the way home** | Birds, dragonflies, storms, entering the wrong hive. **If she dies, the hive is queenless** | New queen's genes, kin bonds |
+| **Drone chase** | Drone | Win a place in a mating chase (section 22) | Speed race, birds | Kin bond, genes |
+| **Guard duty** | Guard | Defend the entrance: check scents, stop robbers, spot the scent-copying hawkmoth | Stings, wasps, moths | Hive saved, relation effects |
+| **Heat-ball leader** | Guard | Gather guards and surround a hornet | Hornet bite, overheating | Hornet killed, alarm stops |
+| **Robbing scout** | Forager | Test a rival hive's guards before a raid (sneak in with the wrong scent) | Getting caught, disease | Raid info (section 4) |
+| **Storm escape** | Forager | Caught outside when a storm hits: find shelter under a leaf, wait, fly home | Rain drops, wind, cold | Survival story |
+| **Winter cleansing flight** | Winter bee | Short flight on a warm winter day, back before the cold | Chill, birds | Hive health |
+| **Hornet nest search** | Scout | Find the hornet nest during hornet season | Hornet patrols | Shared nest location for all hives |
+| **Mystery trail** | Any outside bee | Follow Easter egg clues (section 15) | Unknown | Premium rewards (first finder) |
+| **Bear night** | Guard / forager | Move honey deeper, call allies, survive (section 19) | Bear, chaos | Hive survives |
+
+### 33.4 Inside-hive moments (short, optional)
+- **Nurse:** feed the hungriest larvae first (find them by smell).
+- **Heater:** sit in empty cells and keep the brood warm during a cold night.
+- **Builder:** finish a comb section before a big nectar flow.
+- **Queen attendant:** spread the queen's scent so the hive stays calm.
+These are short (1–3 minutes) and teach how the hive works.
+
+### 33.5 Adventure difficulty grows naturally
+- Further zones, worse weather and smarter predators (section 19.5) make later adventures harder.
+- No artificial levels: danger comes from **season, zone, weather and the bee's own condition**.
+
+### 33.6 Multiplayer adventures
+- **Friends' bees** can join the same adventure (e.g. two scouts exploring together, communicating only with dances and scents).
+- **Kin hives** can help a queen on her mating flight by scouting the route for birds first.
+- In **Swarm Storm** (section 13), every match is a single-bee adventure.
+
+### 33.7 Why it matters
+- The colony is the strategy; **the single bee is the adventure**.
+- What a bee discovers, brings or loses changes the whole colony, so every adventure has real consequences.
