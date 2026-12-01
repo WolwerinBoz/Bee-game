@@ -927,3 +927,97 @@ hiveHealth       = 100 - (miteLoad*k1 + activeDiseases*k2 + stress*k3) + immunit
 - **Easter eggs (15):** e.g. a hidden ancient hive with perfect propolis that never got sick.
 - **Codex:** disease science pages unlocked by correct diagnosis.
 - **Swarm Storm (13):** not affected (equal start).
+
+---
+
+## 19. Predators and enemies
+
+All predators are real animals that hunt bees. Each has its own **behaviour, habitat, time of day and season**, so players survive by **observing and learning**, not just fighting.
+
+### 19.1 When your flying bee dies
+- **You are the colony.** The bee you fly is one forager.
+- If she dies, you **continue as another bee** from the hive.
+- Cost: the nectar/pollen she carried, the flight time, and one worker from the colony.
+- Her last moments are recorded in the hive journal ("Lost to a crab spider on the white daisies").
+
+### 19.2 Predators in the open world (hunt flying and foraging bees)
+
+| Predator | Where / when | Behaviour | How to survive |
+|---|---|---|---|
+| **Crab spider** | On flowers, spring–summer | Sits still, **changes colour to match the flower**; some reflect UV to lure bees | Look carefully before landing; UV vision shows the outline – but UV-luring spiders look *more* attractive (trap!) |
+| **Orb-weaver web** | Between plants, morning dew makes them visible | Static trap | Fly in the morning to see dew-lit webs; struggle fast if caught (energy cost) |
+| **Bee-eater / swallow / swift** (birds) | Open fields, sky, day | Dives from above at bees flying high in the open | Fly low, near cover; watch the shadow; sharp turn at the last moment |
+| **Dragonfly** | Pond, summer days | Very fast, catches bees in mid-air | Avoid the pond's open water; hide among reeds |
+| **Robber fly** | Sunny fields | Ambush from a perch | Watch perches (twigs, fence posts); change direction |
+| **Praying mantis** | Flowers, late summer | Waits motionless, strikes fast | Spot it before landing; it moves only when hunting |
+| **Beewolf** (solitary wasp) | Sandy areas, summer | Hunts honeybees specifically, carries them to its burrow | Avoid sandy zones in summer; flee in zig-zag |
+| **Frogs and toads** | Pond edge; at night near hive entrance | Tongue strike at low-flying bees | Don't drink at the very edge; keep the entrance high |
+| **Yellowjacket wasps** | Everywhere, autumn | Rob weak hives, hunt tired bees | Strong guards, reduced entrance |
+
+### 19.3 Hive attackers
+
+| Attacker | When | What it does | Defence |
+|---|---|---|---|
+| **Hornets** | Late summer–autumn | Hover at the entrance and snatch returning foragers; in large numbers attack the hive | **Heat-ball:** many bees surround a hornet and vibrate to cook it; narrow entrance; allies send guards |
+| **Death's-head hawkmoth** | Night, autumn | **Copies the colony's scent and squeaks** to sneak in and steal honey | Experienced guards; propolis entrance curtain; only high-immunity/old guards notice the fake scent |
+| **Ants** | Summer | Stream in to steal honey and brood | Propolis barriers, strong guards, keep the hive off the ground |
+| **Skunk / badger** | Night, any season | Scratches the entrance, eats guards that come out | Raise hive position, guard rotation, alarm scent |
+| **Mice** | Winter | Move into the warm hive, chew comb | Narrow winter entrance, strong cluster |
+| **Woodpecker** | Winter | Pecks into the hive wall for bees | Hive in a thick tree, propolis wall repair |
+| **Bear** | Rare, legendary | Breaks the hive open for honey and brood | Can't be beaten by force: **choose a hard-to-reach hive site**, hide honey deeper, allies distract it. Survive, not win |
+
+### 19.4 Bee defences
+
+| Defence | Real? | In the game |
+|---|---|---|
+| **Alarm scent** (smells like banana) | Yes | Releases from stung/attacked bees; calls guards; other players smell it too |
+| **Stop signal dance** | Yes | Warns others about a predator's location (section 14.1) |
+| **Stinging** | Yes | Last resort: **the stinging bee dies** (barbed stinger), but leaves alarm scent |
+| **Heat-balling** | Yes | Group of guards surround a hornet; needs many bees + energy |
+| **Propolis walls / prisons** | Yes | Seal gaps, trap intruders (beetles, moths) |
+| **Guard ranks** | Yes | More and older guards = better scent checks |
+| **Entrance size** | Yes (beekeepers do this) | Narrow = easier to defend, slower traffic |
+| **Body shimmer** (wave) | Yes (some bee species) | Unlockable defence that confuses hornets and birds |
+| **Hive site choice** | Yes | Height, tree thickness, entrance direction set long-term safety |
+
+### 19.5 Predators learn and change
+- **Birds remember** hot spots: if many bees fly the same open route, birds start hunting there. Players must vary routes.
+- **Hornets find weak hives** first (low guards, low health).
+- **Crab spiders move** to the most visited flowers.
+- Predator numbers change by **season** and by **weather** (fewer birds in rain, more hornets in late summer).
+- Predators follow a **food chain**: more frogs at the pond mean fewer dragonflies, etc.
+
+### 19.6 World boss events
+| Event | Description |
+|---|---|
+| **Hornet season** | A hornet nest grows somewhere in the world; hives across the map must defend. Scouts can find the nest so all hives know where attacks come from |
+| **The Bear walks** | A rare bear moves through a region; hives in its path must prepare (move honey, call allies). A survival story |
+| **Moth night** | Hawkmoths sneak into hives everywhere on one autumn night; only careful guards stop them |
+
+### 19.7 Fair for players
+- Hive attacks on offline players are defended **automatically** by guards; results appear in the morning report.
+- Big events (hornet season, bear) are **announced in advance** with push alerts so players can prepare.
+- The protected winter reserve (R3) also applies to predators: a hive is never fully emptied while offline.
+- No purchase gives defence power (no pay-to-win).
+- Predator difficulty grows with **hive level and zone distance**: new players' garden zone is safer.
+
+### 19.8 Formulas (first version)
+```js
+// open world
+detectChance  = predator.camouflage vs player.attention (UV view, slow approach, experience)
+escapeChance  = bee.energy * bee.speed * (cover ? 1.5 : 1) - predator.speed
+birdRisk      = routeUsage[route] * birdsInZone * (flyingHigh ? 2 : 1)
+
+// hive attack
+defence = guards * guardAge * (1 / entranceSize) * (allyGuards + 1) * propolisLevel
+attackSuccess = attacker.power / (attacker.power + defence)
+heatBallKill  = guardsNearby >= 20 && energy > threshold
+```
+
+### 19.9 Ties to other systems
+- **Health (18):** stressed, sick hives are weaker against predators; predators also spread disease.
+- **Food (17):** well-fed bees fly faster and escape more often.
+- **Dances (14):** stop signal = shared predator map, built only from dances.
+- **Allies (6):** send guards in hornet attacks.
+- **Codex:** each predator gets a science page after first encounter and first escape.
+- **Swarm Storm (13):** hornets, webs, birds and frogs as arena dangers.
