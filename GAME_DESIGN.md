@@ -296,7 +296,7 @@ Because players attack each other, **money must never buy combat power**. Paying
 | Revenue | What players get | Notes |
 |---|---|---|
 | **Cosmetics** | Hive skins, comb patterns, entrance decorations, queen crowns/colours, bee trail effects | Main income. No gameplay effect. |
-| **Season pass** | Each in-game season (1 week) or each month: free track + paid track with cosmetics, codex pages, journal themes | Steady income. |
+| **Season pass** | Each real month (= one game year, 4 game seasons): free track + paid track with cosmetics, codex pages, journal themes | Steady income. |
 | **Supporter pack** | One-time purchase: exclusive queen look, supporter badge, extra journal themes and photo slots | For players who want to support the game. |
 | **Convenience (careful)** | Extra queue slot for building comb | Small advantage only, with a cap. |
 
@@ -621,9 +621,40 @@ Finding an Easter egg gives **free premium resources as a gift**: the same thing
 
 **Always a new egg to hunt**
 - A **Hunt Board** in the hive shows how many eggs are open right now and how hard they are (no locations).
-- New eggs are released regularly (e.g. one small egg each week, one big egg each month, one legendary egg each season), so there is always something to search for.
-- Release times rotate across time zones so no region always has a head start.
 - Eggs not found for a long time get a new clue added (a lost bee story, a carving).
+
+**Egg calendar** (1 real month = 1 game year = 4 game seasons of 1 week)
+
+| Egg type | How many | Released | Difficulty | Reward |
+|---|---|---|---|---|
+| **Season egg** | 4 per month (1 per game season) | Start of each game season; needs that season (spring flowers, winter cluster…) | Medium | Royal Jelly + cosmetic + title |
+| **Regional eggs** | 1 per region per month (e.g. Americas, Europe/Africa, Asia/Oceania) | In the region's evening | Medium–hard | Royal Jelly + cosmetic |
+| **Hatchling egg** | 1 per month | Only players in their first 30 days can claim | Easy–medium | Royal Jelly + cosmetic |
+| **Cooperative egg** | 1 per month | Needs several hives dancing together | Hard | Every member of the winning group |
+| **Big egg** | 1 per month | Mid-month | Hard | Large Royal Jelly + free season pass + cosmetic + monument |
+| **Legendary egg** | 1 every 3 months | Changes date each time | Very hard, multi-week clue chain | Very large Royal Jelly + season pass + unique crown + monument |
+| **Eternal Secret** | 1 ever | Already in the world, never announced | Extreme | Name carved forever |
+
+About **10 winners per month** in total, from different regions and experience levels.
+
+**Fairness rules**
+
+| Risk | Fix |
+|---|---|
+| Players in some time zones always start later | Clues go out at the **same moment worldwide**; regional eggs are released in each region's evening; release hour rotates each month |
+| Players with lots of free time win everything | Eggs need **reasoning, not grinding**. Once solved, the final action takes under ~10 minutes. Clues appear in stages so early grinders gain little |
+| The same expert wins every month | **Win cap:** one egg win per player per month (and one legendary per year). A capped player who solves another egg gets the title only; the egg stays open |
+| New players can't compete with veterans | **Hatchling egg** only for players in their first 30 days; entry knowledge (dance decoding) taught in the tutorial |
+| Language: clues easier in some languages | Clues are mostly **visual, dance, maths, nature and astronomy**, not text. Any text is translated by native speakers and released at the same time |
+| Slow phones or networks lose the race | The winner is the first **valid server timestamp of completing the action**, not the first message to arrive; server time only |
+| Data-miners | Eggs stay on the server until release; final check is server-side |
+| Multiple accounts | One player = one account = one hive (R1), tied to Google/Apple sign-in; accounts flagged for multi-accounting can't claim |
+| Groups sharing answers | Allowed – solving together is part of the community. Only the first valid claimer wins (cooperative eggs reward the whole group) |
+| Bought advantage | Impossible: no item, pass or purchase helps find or claim eggs |
+
+**Transparency**
+- **Hall of Finders:** public list of every egg, finder's queen name, region, date and time to solve.
+- After an egg closes, its solution can be revealed after 30 days in the codex, so everyone learns how it worked.
 
 **Technical: exactly one winner**
 - The claim is an **atomic server transaction** (Cloud Code with a write lock): the first valid claim wins; any later claim, even milliseconds after, gets "already found".
