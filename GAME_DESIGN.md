@@ -291,15 +291,17 @@ Shared actions (patch fights, raids, defending allies) are **Cloud Code calls** 
 
 Because players attack each other, **money must never buy combat power**. Paying buys looks, comfort and supporting the game.
 
+**No ads – ever.** Ads break immersion and distract from play. The game is free to play with no ads; income comes only from optional purchases.
+
 | Revenue | What players get | Notes |
 |---|---|---|
 | **Cosmetics** | Hive skins, comb patterns, entrance decorations, queen crowns/colours, bee trail effects | Main income. No gameplay effect. |
 | **Season pass** | Each in-game season (1 week) or each month: free track + paid track with cosmetics, codex pages, journal themes | Steady income. |
-| **Premium / no-ads** | One-time purchase: removes ads, extra journal pages, more hive save slots for photos | Simple and liked by players. |
-| **Rewarded ads (optional)** | Watch an ad for a small, non-combat bonus: extra scout flight, reveal one fog area, cosmetic token | Player chooses; never forced. |
+| **Supporter pack** | One-time purchase: exclusive queen look, supporter badge, extra journal themes and photo slots | For players who want to support the game. |
 | **Convenience (careful)** | Extra queue slot for building comb | Small advantage only, with a cap. |
 
 **Never sell:** guards, attack power, raid shields, honey that can be used in raids.
+**Never show:** ads of any kind (banner, video, rewarded).
 
 Notes:
 - App stores take 15–30% of purchases.
