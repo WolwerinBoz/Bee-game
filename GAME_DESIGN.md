@@ -1500,3 +1500,175 @@ Minerals ░░░░░░░░░░   5%
 - **Weather (20):** heat needs water; humidity slows honey drying; drought dries water sources.
 - **Site (21):** cavity size limits comb; exposure affects heat damage.
 - **Seasons (23):** resin best in spring; water critical in summer; honey arch decides winter.
+
+---
+
+## 27. Bee jobs and worker roles inside the hive
+
+### 27.1 Jobs by age (real "age polyethism")
+| Age (game days) | Job | What they do |
+|---|---|---|
+| 1–3 | **Cell cleaner** | Clean and polish cells so the queen will lay in them |
+| 1–3 | **Brood capper** | Seal larvae cells with wax when ready to pupate |
+| 3–12 | **Nurse** | Make royal jelly / brood food (glands in the head), feed larvae |
+| 3–12 | **Queen attendant** | Feed, clean and groom the queen; spread her scent through the hive |
+| 10–18 | **Wax builder** | Make wax, build and repair comb |
+| 12–18 | **Receiver / storer** | Take nectar from foragers, store it in the right zone |
+| 12–18 | **Honey ripener** | Add enzymes, move nectar, help it dry |
+| 12–18 | **Pollen packer** | Press pollen into cells, make bee bread |
+| 12–20 | **Fanner** | Move air: cooling, drying honey, spreading scent |
+| 12–20 | **Heater** | Sit in empty cells inside the brood and shiver to warm the brood (real "heater bees") |
+| 12–20 | **Water tank** | Hold water in the stomach for cooling and brood food |
+| 12–20 | **Undertaker** | Carry dead bees and debris out |
+| 12–20 | **Propolis worker** | Use resin to seal cracks and build curtains |
+| 18–21 | **Guard** | Check scents at the entrance, fight intruders |
+| 21+ | **Forager** | Nectar, pollen, water, resin, minerals (section 26) |
+| 21+ (some) | **Scout** | Find new flowers, water, hive sites; dance to share |
+| Any | **Resting / reserve** | Real colonies keep many bees resting; they respond to sudden needs (heat, attack, big flow) |
+| – | **Drones** | No work; mate; a little help with heating |
+
+### 27.2 Flexible jobs (real)
+- Bees **change jobs when the colony needs it**: if nurses are missing, young foragers **go back to nursing** (their glands can restart); if foragers die in a storm, nurses start foraging early.
+- Changes take time (a few game days) and cost efficiency: a bee forced into a job too early does it worse.
+
+### 27.3 What the player controls
+- **No direct control of individual bees.** The player sets **colony priorities**, like a real colony's needs:
+```
+Brood care   ████████░░  high
+Building     ████░░░░░░  medium
+Storage      ██████░░░░
+Cooling      ██░░░░░░░░  (auto-raises on hot days)
+Defence      █████░░░░░  (raise in autumn/hornet season)
+Foraging     ███████░░░
+```
+- The colony moves bees between jobs toward these priorities, within age limits.
+- **Hive view:** you can zoom into the comb and watch each job happening (nurses at larvae, fanners at the entrance, heaters in the brood). Watching is how you diagnose problems.
+
+### 27.4 Signs of a bad job balance (no warnings – observe)
+| Sign | Problem |
+|---|---|
+| Larvae without food, shrunken | Too few nurses |
+| Comb building stopped during a nectar flow | Too few builders or not enough warmth |
+| Foragers waiting long to unload | Too few receivers |
+| Wet honey not capped | Too few fanners / ripeners |
+| Brood at edges dying in cold nights | Too few heaters, cluster too small |
+| Dead bees piling up inside | Too few undertakers (disease risk) |
+| Robbers and moths getting in | Too few or too young guards |
+| Bees clustering outside (bearding) | Hive too hot / crowded |
+
+### 27.5 Colony balance rule (real)
+A healthy colony has roughly **1 nurse per 1–2 open larvae** and enough foragers to feed everyone. Since every bee passes through all ages, today's brood decides **who will be a nurse in a week and a forager in three weeks**. Planning ahead is the core skill.
+
+---
+
+## 28. Food demand of a growing hive
+
+More bees = more food needed. Growth must be **matched by food income**, or the colony starves.
+
+### 28.1 What eats food
+| Consumer | Uses |
+|---|---|
+| **Every adult bee** | Honey for living (more when active) |
+| **Foragers** | Extra honey as flight fuel (more for long, loaded or windy flights) |
+| **Larvae** | Pollen (protein) + honey + water, through nurses |
+| **Nurses** | Lots of pollen to make brood food |
+| **Queen** | Royal jelly from nurses (more eggs = more jelly) |
+| **Wax building** | 6–8 kg honey per kg wax |
+| **Heating** | Honey burned by heater bees and the winter cluster (more in cold) |
+| **Cooling** | Water + energy for fanning |
+| **Drones** | Honey; eat a lot and give no food back |
+
+### 28.2 Real-world scale (guides the formulas)
+- A strong wild colony uses roughly **60–80 kg of honey and 15–55 kg of pollen per year** (real estimates).
+- Winter alone needs about **15–25 kg of honey**, depending on cold and cluster size.
+- Raising one worker larva needs roughly **0.1–0.2 g of pollen** plus honey and water.
+
+### 28.3 Model (first version, tuned with Remote Config)
+```js
+dailyHoney =
+    adults   * 0.01            // base living (g/day, tuned)
+  + foragers * flightCost      // distance, load, wind, temperature
+  + larvae   * 0.03
+  + waxBuilt * 7               // honey per gram of wax
+  + heatingNeed(outsideTemp, clusterSize, insulation)
+  + drones   * 0.02
+
+dailyPollen  = larvae * 0.015 + nurses * 0.005 + queen.layRate * 0.001
+dailyWater   = coolingNeed(temp) + larvae * 0.005 + crystallizedHoneyUsed * k
+
+income   = foragers * tripsPerDay * loadSize * flowerQuality
+balance  = income - consumption      // shown only as stores going up or down
+```
+
+### 28.4 Growth trap (thinking challenge)
+```
+Day 0:  lots of eggs laid (needs pollen + nurses NOW)
+Day 21: those bees hatch (need food, but are not foragers yet)
+Day 42: they finally become foragers and bring food back
+```
+- Growth costs food **3–6 weeks before** it gives food back.
+- Expanding brood just before a dearth (late summer gap) or bad weather = starvation.
+- Smart players **time brood with blooms**: build up before a big flow, reduce before winter.
+- The queen's laying follows pollen and nectar income automatically, but the player can push or limit it (and pause it for a brood break).
+
+### 28.5 Example colony sizes (first version)
+| Colony | Bees | Brood | Honey use per game day | Notes |
+|---|---|---|---|---|
+| New swarm | 10,000 | 0 → growing | Low | Must build comb first (expensive) |
+| Small | 15,000 | 5,000 | Medium | Can't defend much |
+| Medium | 30,000 | 15,000 | High | Good balance |
+| Peak summer | 50,000+ | 25,000 | Very high | Strong, but one bad week = trouble |
+| Winter cluster | 10,000–20,000 | Almost none | Low daily, long period | Needs honey above the cluster |
+
+### 28.6 Signs of food trouble (observe)
+- Honey arch shrinking, few capped cells.
+- Nurses **eating eggs and young larvae** (real: colonies do this when food is short).
+- Drones pushed out early.
+- Queen laying fewer eggs.
+- Foragers flying in cold or rain (desperation).
+
+---
+
+## 29. Physics: how real can it be?
+
+**Short answer: real numbers and real behaviour – yes. A full scientific simulation of every wing and air particle on a phone – no.** The approach: **real where it changes decisions, simplified where it only costs performance.**
+
+### 29.1 What can be real (and will be)
+| Physics | How | Real values used |
+|---|---|---|
+| **Body mass and load** | Bee mass changes with what she carries | Bee ~0.1 g; nectar load up to ~30–40% of body mass; pollen ~15–20 mg |
+| **Speed** | Max speed drops with load and headwind | ~25–30 km/h empty, slower loaded |
+| **Energy use** | Flight cost from speed, load, wind, climbing, temperature | Server formulas based on real bee metabolism data |
+| **Wind** | A wind field over the map (stronger in open, calmer behind trees) pushes the bee | Weather system |
+| **Temperature and flight** | Flight muscles must be warm (~30 °C+) to take off; below ~10 °C outside, flight almost impossible | Real thresholds |
+| **Rain** | Raindrops hit with real relative mass (a big drop can weigh a third of a bee): knockback, wet wings | Real drop sizes |
+| **Flowers bending** | Petals and stems bend under the bee's weight (spring bones) | Visual + landing difficulty |
+| **Hive temperature** | Heat model of comb zones: heaters, fanning, insulation, outside temperature | Brood needs 34–35 °C |
+| **Honey drying** | Evaporation from humidity, temperature, airflow | Water content 90% → 18% |
+| **Sun position** | Real sun path by time of day and season | Sun compass, dance angles |
+
+### 29.2 What must be simplified (and why)
+| Real physics | Why not fully simulated | What the game does |
+|---|---|---|
+| Wing aerodynamics (~230 wing beats per second, tiny vortices) | Needs supercomputer-level fluid simulation | A **flight model** (lift, drag, thrust, gravity) tuned to match real bee speed, turning and hovering |
+| Air as a fluid around every bee | Too heavy for phones, and for 40 players in Swarm Storm | One shared wind field + local gusts |
+| Honey and water as real liquids | Very expensive | Shader effects (looks real, no fluid simulation) |
+| Every one of 50,000 bees as a physics body | Impossible on a phone | Only nearby bees are full 3D; the rest are simulated as numbers (server) and shown as crowds |
+| Heat flow in every wax cell | Too detailed | Heat by **zones** (brood centre, edges, honey arch) |
+
+### 29.3 Split between phone and server
+- **Phone (Unity):** flight feel, collisions, flower bending, raindrops, visuals. Smooth and responsive.
+- **Server (Cloud Code):** the numbers that decide outcomes: energy used, nectar collected, honey, heat balance, food demand. Uses the real-value formulas so **players can't cheat physics**.
+
+### 29.4 Technical notes for a bee-scale world
+- **Scale:** a garden becomes huge at bee size. Use **world streaming** (load nearby areas only) and **floating origin** (keeps 3D precision accurate far from the start).
+- **Level of detail:** very detailed flowers close up, simple ones far away.
+- **Performance target:** 60 fps on mid-range phones in the open world; 30 fps minimum in Swarm Storm with 40 bees.
+
+### 29.5 Is it possible?
+| Goal | Possible on mobile? |
+|---|---|
+| Real numbers for weight, speed, energy, temperature, sun | ✅ Yes |
+| Realistic flight feel (wind, load, warm-up, rain hits) | ✅ Yes, with a tuned flight model |
+| Realistic hive heat, honey drying, food demand | ✅ Yes, as zone/number models |
+| Full scientific aerodynamics and fluid simulation | ❌ No (not even big PC games do this in real time) |
