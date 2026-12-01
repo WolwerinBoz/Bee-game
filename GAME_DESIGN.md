@@ -78,7 +78,7 @@ patch = {
 | 5 | 25,000 | Queen cells, swarming |
 | 10 | 60,000 | Max |
 
-Level up by spending **wax + honey** to build more comb.
+Level up by **building more comb** (wax costs honey). Hive level = amount of comb built; the cavity size of your hive site sets the maximum. Full building rules in **section 24**.
 
 Growth loop:
 ```
@@ -1330,3 +1330,173 @@ Because the world shares one season, a new player may start in winter. To keep i
 - **Mating (22):** only in spring–summer, in good weather, during daylight.
 - **Easter eggs (15):** season eggs, real solstice and real full-moon eggs.
 - **Swarm Storm (13):** each arena match has a fixed time of day and season (rotating weekly).
+
+
+---
+
+## 24. Hive building and comb structure
+
+Bees build the hive themselves, but **the player guides where and what they build**. Layout decides heat, defence, traffic, health and winter survival.
+
+### 24.1 Wax: the building material
+- Wax is **made inside the body** of young workers (about 12–18 days old) from honey. It is not collected.
+- **About 6–8 kg of honey makes 1 kg of wax** (real). Building is expensive, so every comb is a decision.
+- Builders hang together in chains (festooning) and need warmth (~35 °C) and a strong nectar flow to build well.
+- Old wax cappings can be **chewed and reused** (saves honey).
+
+### 24.2 Comb basics (real)
+- **Hexagonal cells:** strongest shape with the least wax.
+- Combs hang **vertically, side by side**, with a "bee space" gap (~8 mm) between them.
+- Cells tilt **slightly upward** so honey doesn't run out.
+- The hive fills **from the top of the cavity downward**.
+- Comb **darkens with age** (cocoons left by each generation). Old dark comb holds more disease; renewing comb improves health (section 18).
+
+### 24.3 Cell types
+| Cell | Size | Used for |
+|---|---|---|
+| **Worker cell** | ~5.4 mm | Worker brood, honey, pollen |
+| **Drone cell** | ~6.4 mm | Drone brood, honey (mites prefer these; useful as a mite trap) |
+| **Queen cup / cell** | Large, hangs down | Raising queens (swarm cells at comb bottom edge; emergency cells on comb face) |
+| **Honey cell (capped)** | Worker/drone size | Ripe honey sealed with wax |
+| **Bee bread cell** | Worker size | Pollen packed with honey, fermented (protein store) |
+| **Transition cells** | Irregular | Where worker and drone comb meet |
+
+The **worker:drone cell ratio** is a choice: more drone comb = more drones for matings (section 22) but more honey used and more mites.
+
+### 24.4 Natural hive layout (zones)
+```
+          ┌─────────────── cavity top ───────────────┐
+          │  HONEY ARCH  (capped honey, winter food) │
+          │   ┌───────── POLLEN RING ──────────┐     │
+          │   │                                │     │
+          │   │        BROOD NEST (centre)     │     │
+          │   │   eggs → larvae → capped brood │     │
+          │   └────────────────────────────────┘     │
+          │  drone comb at edges · queen cells at   │
+          │  bottom edges                            │
+          └────────────── entrance (bottom) ─────────┘
+```
+| Zone | Purpose | Why there |
+|---|---|---|
+| **Brood nest** | Raise young | Centre = easiest to keep at 34–35 °C |
+| **Pollen ring** | Protein near the nurses | Nurses feed larvae without travelling far |
+| **Honey arch** | Main food store | Above the brood: in winter the cluster **moves upward** onto the honey |
+| **Edges** | Drone comb, storage overflow | Less heating needed |
+| **Entrance area** | Landing, unloading, guards | Short path for foragers |
+
+### 24.5 Player building decisions
+- **Where to build new comb** (place comb outlines; builders follow).
+- **Cell type** of new comb (worker / drone).
+- **Storage plan:** which comb holds winter honey, daily honey, bee bread.
+- **Renew old comb** (remove dark comb, rebuild: costs honey, improves health).
+- **Propolis work:** seal cracks, narrow the entrance, build propolis curtains (section 19).
+- **Ventilation path:** keep a clear air path from entrance to top for fanning (cooling and honey drying).
+- **Entrance size** by season (wide in summer, narrow in autumn/winter).
+
+### 24.6 Mistakes thinkers must avoid (real problems)
+| Mistake | Result |
+|---|---|
+| Winter honey placed **beside** the cluster, not above | **Isolation starvation**: the cluster can't reach honey in cold and starves next to full cells (real) |
+| Brood nest too close to the entrance | Brood gets chilled by cold air |
+| No space left to store nectar in a strong flow | Bees get crowded → swarming earlier than planned |
+| Too much drone comb | Honey wasted, mite explosion |
+| Blocked ventilation path | Honey stays wet and ferments; overheating in summer |
+| Never renewing comb | Disease builds up, smaller bees (cells shrink with old cocoons) |
+
+### 24.7 Hive capacity and level
+- **Comb built** decides how many bees and how much food the hive can hold (hive level, section 3).
+- The **cavity volume** of the hive site (section 21) sets the maximum: a small cavity fills fast and forces swarming; a huge cavity is hard to heat.
+- Building speed = young builder bees × energy (nectar flow) × warmth.
+
+---
+
+## 25. Honey making and honey quality
+
+### 25.1 How bees make honey (real)
+```
+Forager drinks nectar (honey stomach) → flies home
+   → hands nectar to a receiver bee (mouth to mouth)
+   → enzymes added (sugars broken down, honey protected from germs)
+   → nectar spread thin in cells, bees FAN to evaporate water
+   → when water < ~18–20%: cell is CAPPED with wax = ripe honey
+```
+- Fresh nectar is 30–90% water; ripe honey ~17–18%.
+- **Uncapped honey with too much water ferments** (spoils).
+- Humid weather slows drying; a good ventilation path speeds it up.
+
+### 25.2 Many flowers: how quality is kept
+- **Flower constancy (real):** a forager visits **only one flower species per trip**. So each load is one flower type.
+- **Each honey cell records its mix** of flower sources.
+- **Storage planning:** the player can mark storage zones, e.g. "winter honey: heather and clover only", "daily use", "unknown / risky".
+- Receiver bees fill the nearest matching zone; mixing happens when zones are full or unmarked.
+- **Monofloral honey** (mostly one flower) = predictable quality (e.g. heather for winter). **Polyfloral honey** (many flowers) = balanced, good immunity.
+
+### 25.3 Honey quality values (per cell)
+| Value | Good | Bad | Caused by |
+|---|---|---|---|
+| **Moisture** | ≤ 18% | > 20% (ferments) | Drying time, humidity, ventilation |
+| **Source mix** | Known good flowers, variety | Honeydew, unknown | Flower choices |
+| **Purity** | No toxin, no pesticide | Toxic nectar (rhododendron), sprayed crops | Where foragers went |
+| **Winter value** | Easy to digest (clover, heather) | Honeydew, high-mineral (causes dysentery) | Source |
+| **Crystallization** | Stays liquid | Crystallizes fast (some crop honeys, ivy): bees need **water** to eat it | Source + cold |
+| **Heat damage** | Normal hive temperature | Overheated in heat waves (exposed site) | Hive site, cooling |
+| **Age** | – | Very old honey slowly loses quality | Time |
+| **Special** | Antibacterial / antioxidant (buckwheat-type, heather) | – | Special flowers |
+
+```js
+honeyQuality = purity * (1 - fermentRisk) * sourceScore * (1 - heatDamage)
+winterValue  = honeyQuality * digestibility * (crystallized ? waterAvailable : 1)
+```
+
+### 25.4 Using honey
+- **Eating order** can be set: eat risky/poor honey first in summer, keep the best for winter.
+- **Royal jelly and larval food** need good honey + pollen + water.
+- **Gifts and trade** (allies, kin): high-quality honey counts for more relation points.
+- **Robbers steal from uncapped and outer cells first**, so where you store matters (section 4).
+
+---
+
+## 26. Other resources bees need
+
+Bees need more than flowers. Foragers collect five things, and **the player sets the balance**.
+
+### 26.1 Resources
+| Resource | Source in the world | Used for | Stored as |
+|---|---|---|---|
+| **Nectar** | Flowers | Energy, honey, wax | Honey (cells) |
+| **Pollen** | Flowers | Protein for brood, nurses, queen | Bee bread (cells) |
+| **Water** | Dew, puddles, pond edge, wet moss, rain drops on leaves | **Cooling** (evaporation), diluting honey for larval food, **dissolving crystallized honey**, humidity for brood | Can't be stored in comb: **water-tank bees** hold it in their stomachs (real) for a short time |
+| **Resin → propolis** | Tree buds (poplar, birch), conifer sap | Sealing, entrance curtains, germ protection, trapping intruders | Propolis on walls |
+| **Minerals / salt** | Damp soil, mud, wet ash, salty puddles (bees prefer slightly "dirty" water – real) | Bee health, brood development | In bees' bodies (small amounts) |
+| **Honeydew** (extra) | Sugar drops from aphids on trees | Extra energy when flowers are scarce | Honey (but poor for winter) |
+
+### 26.2 Water in detail
+- **Hot days:** water carriers bring drops, spread them on comb; fanners blow air → hive cools (real).
+- **No water** on hot days → brood overheats, comb can soften.
+- **Winter:** crystallized honey can't be eaten without water; bees use condensation inside the hive or short flights on warm days.
+- **Sources have risks:** pond edge (frogs, dragonflies, drowning), farm troughs (pesticide), safe wet moss (low amount). Thinking choice again.
+- Water sources **dry up in drought** and **freeze in winter**.
+
+### 26.3 Forager roles (labour balance)
+Real colonies shift foragers between jobs as needs change. The player sets **targets**; bees adjust gradually:
+```
+Nectar   ██████░░░░  50%
+Pollen   ███░░░░░░░  25%
+Water    █░░░░░░░░░  10%   (auto-raises on hot days)
+Resin    █░░░░░░░░░  10%
+Minerals ░░░░░░░░░░   5%
+```
+- **Signs the balance is wrong** (no direct warning, players must notice):
+  - Nurses waiting at empty pollen cells → not enough pollen.
+  - Bees bearding outside the entrance on hot days → not enough water/cooling.
+  - Gaps and drafts in walls → not enough resin.
+  - Uncapped wet honey piling up → not enough fanners or too much nectar for the space.
+- Each forager tends to **specialize** after some trips (faster at that job), so sudden big changes cost efficiency.
+
+### 26.4 Ties to other systems
+- **Food (17):** pollen and nectar quality; minerals add to health.
+- **Health (18):** propolis = immunity; dirty/old comb = disease; poor honey = dysentery.
+- **Predators (19):** water sources and resin trees are predator hot spots.
+- **Weather (20):** heat needs water; humidity slows honey drying; drought dries water sources.
+- **Site (21):** cavity size limits comb; exposure affects heat damage.
+- **Seasons (23):** resin best in spring; water critical in summer; honey arch decides winter.
