@@ -303,6 +303,46 @@ Because players attack each other, **money must never buy combat power**. Paying
 **Never sell:** guards, attack power, raid shields, honey that can be used in raids.
 **Never show:** ads of any kind (banner, video, rewarded).
 
+### 10.1 Brand partnerships (in-world, not ads)
+
+Brands can appear **as natural objects inside the world**. Nothing pops up, nothing interrupts play.
+
+**Placement types**
+
+| Type | Example |
+|---|---|
+| Branded world object | A garden-brand watering can, seed packet or planter box in the town/garden zone |
+| Sponsored flower field | "Wildflower meadow planted by <brand>" – a real-looking field with a small wooden sign |
+| Sponsored event | Weekly super bloom presented by a honey or gardening brand |
+| Sponsored cosmetic | A free branded hive decoration players can choose to use |
+| Conservation partner | Nature/bee charity: "Pollinate 1M flowers in-game → partner plants real wildflowers" |
+
+**Rules**
+1. **Fits the world:** must look like a realistic object at bee scale. No banners, logos floating in the sky, or video screens.
+2. **No pop-ups, no interruptions**, no forced viewing, no sounds.
+3. **No gameplay advantage:** a sponsored field gives the same nectar as a normal field.
+4. **Labeled:** a small "Partner" tag when the player looks at the object.
+5. **Right brands only:** nature, gardening, honey, food, outdoor, education, conservation. Never pesticides, alcohol, gambling or tobacco.
+6. **Privacy:** advertisers get only anonymous totals (views, visits, event joins). No personal data is ever shared.
+7. **Player setting** to hide sponsored cosmetics on other players' hives.
+
+**How it works technically**
+```
+Sponsor slot (defined in the world: e.g. "town_planter_01", "meadow_sign_03")
+   ├── default content (normal object)
+   └── campaign content (branded model/texture), with start/end date, regions
+```
+- Campaigns are configured in **Remote Config** and branded models/textures are delivered with **Unity Cloud Content Delivery**, so brands can be swapped **without an app update**.
+- **Firebase Analytics** counts anonymous views (object on screen ≥ 1 s), visits (bee lands near it) and event participation.
+- Campaign report for the advertiser: views, unique players, average time near object, by region and week.
+
+**Selling it**
+- Start with **direct deals** (media kit: audience size, regions, slots, example screenshots).
+- Pricing per campaign week per slot, or per 1,000 views.
+- Later option: intrinsic in-game ad networks, only if they keep rules 1–7.
+
+**Store and legal checks before launch:** Google Play and App Store policies on ads/sponsored content, local advertising laws (labeling), GDPR, and child-protection rules (COPPA etc.) if the game is rated for children.
+
 Notes:
 - App stores take 15–30% of purchases.
 - Start with cosmetics + season pass; add others after launch based on player data.
