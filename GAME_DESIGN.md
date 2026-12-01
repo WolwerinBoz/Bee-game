@@ -566,7 +566,7 @@ There is **no text chat and no voice chat** anywhere in the game. Players talk t
 
 ## 15. Easter eggs (very hard to find)
 
-Goal: secrets that players spend months on and talk about outside the game. Rewards are **only cosmetic, titles and lore**, never power.
+Goal: secrets that players spend months on and talk about outside the game. Rewards are **free premium resources, cosmetics, titles and lore**, never combat power.
 
 ### Design rules
 1. **Built on real bee science**, so curious players learn and real knowledge is the key.
@@ -598,7 +598,75 @@ Lore fragment (lost bee story, carving, notebook page)
 ```
 
 ### Rewards
-- Unique cosmetics that can't be bought (status symbol).
-- Titles shown next to queen name.
-- Secret codex pages and lore chapters.
-- "First finder" recognition carved into the world.
+Finding an Easter egg gives **free premium resources as a gift**: the same things others pay for.
+
+| Reward | Detail |
+|---|---|
+| **Royal Jelly** (premium currency) | Spend in the shop on cosmetics, season pass, supporter items |
+| **Free season pass** | For hard eggs: the paid track of the current season unlocked |
+| **Unique cosmetics** | Can't be bought at all (status symbol) |
+| **Title** | Shown next to the queen name ("Dance Reader", "Hexagon Master") |
+| **Codex secret page + lore chapter** | Story and real bee science |
+| **First finder** | Name carved into the world forever |
+
+**Reward size by difficulty and order**
+| Who | Royal Jelly |
+|---|---|
+| First finder in the world | Very large + free season pass + carved name |
+| First 100 finders | Large |
+| Later finders | Smaller (by then solutions spread online) |
+| Cooperative eggs | Every participant gets the full reward |
+
+**Rules**
+- Each egg rewards a player **once**.
+- Premium resources buy **only cosmetics and comfort**, so the no pay-to-win rule still holds.
+- Server-side checks (Cloud Code) confirm the real action: time, place, path, dance. Faked or replayed requests are rejected.
+- Rewards and amounts are set in Remote Config so they can be balanced without an update.
+
+
+---
+
+## 16. A game for thinkers
+
+Target community: **curious, smart, critical thinkers**. The game filters players by **depth**, not by a locked door: anyone can download it, but only thinkers progress far and stay.
+
+### Principle: easy to start, hard to master
+- A hard IQ-style entry test would shrink the audience, hurt store ratings and income, and turn away young players who would become great thinkers.
+- Instead, every system rewards observation, reasoning and learning. People who like thinking stay; others leave by themselves. The community becomes thinkers naturally.
+
+### Entry trial (in the story, not a quiz)
+The first session is a **real bee challenge**: your new swarm hangs on a branch and you must find a home.
+1. Watch scout bees' waggle dances.
+2. Work out the direction from the sun and the distance from the waggle length.
+3. Fly there, inspect the site (size, entrance, dryness), and compare with another scout's site.
+4. Choose the best site. Your hive is founded there.
+
+Players who solve it get a better hive site (more flowers nearby). Players who struggle get gentle help and an average site. Nobody is locked out, but thinking is rewarded from minute one.
+
+### Where thinking matters
+| System | Thinking skill |
+|---|---|
+| Dance-only communication | Decode direction (sun angle, time of day), distance, meaning |
+| No minimap outside | Spatial memory, landmarks, sun navigation |
+| Limited resources | Planning, cost vs. reward (energy, distance, season) |
+| Rival/friendly hives | Reading intentions from dances and actions; diplomacy without words |
+| Queen succession | Timing, genetics (choosing where the mating flight happens) |
+| Weather and seasons | Forecasting, preparation |
+| Easter eggs | Real bee science, maths (hexagons, Fibonacci), astronomy (sun, moon, solstice), lore puzzles |
+| Swarm Storm | Fast strategy, positioning, team coordination with dances |
+
+### Depth tiers (the world opens for thinkers)
+| Tier | Unlocked by | Opens |
+|---|---|---|
+| Forager | Entry trial | Main world |
+| Scout | Decoding 20 dances correctly | Far zones |
+| Navigator | Flying cloudy-day routes without help | Mountain, hidden valleys |
+| Scholar | Completing codex science pages | Secret lore areas |
+| Sage | Finding 3 Easter eggs | Ancient Hive area, Sage title |
+
+Tiers come from **skill and knowledge, never from money or play time**.
+
+### Community
+- **Sage Council:** top puzzle-solvers can create new community puzzles (reviewed automatically and voted on by players).
+- **Science partners:** real bee researchers or schools can add puzzles to the codex.
+- Optional website/forum for theories, with spoiler tags; no in-game chat (section 14.1).
