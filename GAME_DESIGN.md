@@ -336,12 +336,63 @@ Sponsor slot (defined in the world: e.g. "town_planter_01", "meadow_sign_03")
 - **Firebase Analytics** counts anonymous views (object on screen ≥ 1 s), visits (bee lands near it) and event participation.
 - Campaign report for the advertiser: views, unique players, average time near object, by region and week.
 
-**Selling it**
-- Start with **direct deals** (media kit: audience size, regions, slots, example screenshots).
-- Pricing per campaign week per slot, or per 1,000 views.
-- Later option: intrinsic in-game ad networks, only if they keep rules 1–7.
+**Selling it:** fully automated self-serve platform (section 10.2). No sales team or agency needed.
 
 **Store and legal checks before launch:** Google Play and App Store policies on ads/sponsored content, local advertising laws (labeling), GDPR, and child-protection rules (COPPA etc.) if the game is rated for children.
+
+### 10.2 Self-serve partner platform (fully automated)
+
+Advertisers do everything themselves on a web portal. No intermediary, no manual work in normal operation.
+
+```
+1. Sign up ──► 2. Upload brand ──► 3. Auto-check ──► 4. Auto-generate ──► 5. Preview
+   (company,      (logo, colours,     (category,         3D placements        renders, pick
+    verify)        name, short text)   content, quality)  from templates       slots/regions/dates
+                                                                                    │
+8. Auto-report ◄── 7. Live in game ◄── 6. Pay (budget, auto price) ◄───────────────┘
+   (dashboard,       (Remote Config +
+    weekly email)     CDN, no app update)
+```
+
+**Step details**
+
+| Step | Automated how |
+|---|---|
+| Sign up | Email verification + company verification through the payment provider (Stripe) |
+| Upload | Logo (SVG/PNG), 2–3 brand colours, name, max 40-character text, optional product photo |
+| Auto-check | Image moderation (unsafe content, quality, size) + AI text/category review against the allowed-brand list (rule 5). Unclear cases are **rejected with a reason**, the advertiser can edit and resubmit |
+| Auto-generate | Logo and colours applied to **pre-made realistic templates** (wooden sign, seed packet, planter box, watering can, garden flag, hive decoration). Pipeline adds weathering, lighting and bee-scale detail so it matches the world |
+| Preview | Automatic in-game renders of each placement, so the advertiser sees exactly what players will see |
+| Pricing | Automatic: base price per slot × expected views × demand. Popular slots/regions cost more |
+| Payment | Stripe: card/invoice, tax/VAT, receipts, refunds of unused budget |
+| Delivery | Approved campaign written to Remote Config, assets uploaded to Cloud Content Delivery |
+| Reporting | Live dashboard + weekly email: anonymous views, unique players, time near object, event joins, by region |
+
+**Robustness (keeps working without people)**
+- **Fallback:** if an asset fails to load, the slot shows its normal object. The game never breaks.
+- **Validation:** generated assets checked automatically (polygon count, texture size, file size) before going live.
+- **Budget caps:** campaign stops automatically when budget or end date is reached.
+- **Frequency caps:** max sponsored objects visible at once and per area, so the world never feels crowded.
+- **Rotation and fairness:** slots shared by auction when demand is high.
+- **Kill switch:** any campaign can be paused instantly (by player reports reaching a threshold, or by you).
+- **Player reports:** "report this object" button; many reports auto-pause the campaign for review.
+- **Monitoring:** alerts if delivery, payments or the moderation service fail.
+
+**Only human touch (rare):** appeals after rejection, reported campaigns, legal requests.
+
+**Tech (all managed, no own servers/databases)**
+
+| Part | Service |
+|---|---|
+| Portal website | Firebase Hosting |
+| Portal logic, pipelines | Firebase Cloud Functions |
+| Advertiser and campaign data | Firestore |
+| Payments, tax, company checks | Stripe |
+| Image moderation | Google Cloud Vision (SafeSearch, logo detection) |
+| Text and category review | AI model API |
+| Asset generation and preview renders | Cloud Functions + Unity headless render job |
+| Delivery to game | Unity Remote Config + Cloud Content Delivery |
+| Analytics and reports | Firebase Analytics → BigQuery → dashboard |
 
 Notes:
 - App stores take 15–30% of purchases.
