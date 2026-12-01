@@ -1973,3 +1973,128 @@ bodyFactor  = generation.quality * (1 - wingWear) * ageCurve(age)
 performance = baseStat * (1 + skillBonus) * bodyFactor
 memoryStrength(t) = strength0 * Math.exp(-t / refreshTime)   // fades unless re-danced
 ```
+
+---
+
+## 35. The hive mind (the colony as one mind)
+
+A honeybee colony works like **one living being made of thousands of bees** (scientists call it a **superorganism**). No bee is in charge – not even the queen. Decisions **emerge** from many small signals between bees.
+
+### 35.1 The player IS the hive mind
+- The player is **not the queen** and not a boss. The player is the **colony's collective mind**.
+- You don't command bees. You **shape signals and needs**, and the colony responds as a whole.
+- When you control a single bee (section 33), you are the mind **focusing on one of its bodies**.
+
+### 35.2 How a real colony thinks (and how the game uses it)
+| Real mechanism | How it works in bees | In the game |
+|---|---|---|
+| **Response thresholds** | Each bee reacts at a different level (some fan at 32 °C, others at 34 °C). Genetic variety = smooth reactions | Genetically diverse hives (many father hives, section 22) react smoothly; inbred hives over- or under-react |
+| **Positive feedback** | Good dance → more recruits → more dances | Good discoveries spread fast through the hive |
+| **Negative feedback** | Stop signals, long unloading waits → fewer recruits | Bad or dangerous patches get dropped automatically |
+| **Quorum** | When enough scouts agree at a site, the swarm decides | House hunting, swarm timing, emergency decisions |
+| **Stimulus → response** | Hungry larvae smell → nurses come; heat → fanners | Your priorities (section 27.3) set the **strength of stimuli**, not orders |
+| **Shared scent** | Queen scent unites the colony | Queen scent strength = how unified the mind is |
+
+### 35.3 Mind unity
+```
+Mind unity   ████████░░
+```
+How well the colony works as one. It affects how fast and smoothly the hive reacts to everything.
+| Raised by | Lowered by |
+|---|---|
+| Strong, healthy queen scent | Old, sick or missing queen |
+| Genetic diversity | Inbreeding |
+| Good health and food | Disease, hunger, pesticides |
+| A well-organized hive (section 24) | Chaos: overcrowding, damaged comb, constant attacks |
+| Shared hive memory (section 34.3) | Lost knowledge |
+
+- **High unity:** fast responses, good decisions, efficient work.
+- **Low unity:** slow reactions, mistakes (e.g. swarming at a bad moment, workers starting to lay eggs).
+
+### 35.4 Mind decisions (quorum moments)
+Some big decisions are made **the bee way**: the player adds their voice, but the colony decides by quorum.
+- **Where to move** (house hunting): you dance for a site; scouts vote with dances.
+- **When to swarm:** crowding + queen scent + season.
+- **Emergency queen:** which larvae to raise.
+- The player's influence grows with **mind unity** and with **dance precision** (section 34).
+- This is why thinking matters: you must **convince your own colony** with good information.
+
+---
+
+## 36. Hive upgrades
+
+Upgrades are **natural improvements the bees build**, not buildings bought with money. They cost **wax (honey), resin, water, labour and time**.
+
+### 36.1 Upgrades
+| Upgrade | Levels | Built with | Effect |
+|---|---|---|---|
+| **Comb expansion** | 1–10 | Wax | More cells → more bees and storage (hive level, section 3) |
+| **Propolis envelope** | 1–5 | Resin | Germ protection inside the hive (immunity, section 18) |
+| **Entrance architecture** | 1–5 | Propolis + wax | Narrowing, tunnel entrance, propolis curtain: easier defence, better scent checks |
+| **Insulation** | 1–5 | Propolis + wax layers | Less honey burned for heating in winter |
+| **Ventilation channels** | 1–5 | Comb layout + propolis | Faster cooling and honey drying |
+| **Dance floor** | 1–3 | Clear comb space near the entrance (real) | Dances seen by more bees → faster sharing, stronger hive memory |
+| **Storage organization** | 1–5 | Comb planning | Separate winter honey, bee bread, risky honey zones (section 25) |
+| **Brood nest core** | 1–5 | Comb + heater space | Stable 34–35 °C; healthier brood |
+| **Drone zone** | 1–3 | Drone comb | More drones for matings; better mite trapping |
+| **Queen nursery** | 1–3 | Queen cups | Better queen rearing (stronger new queens) |
+| **Guard ledge** | 1–3 | Propolis + wax at entrance | More guard space, faster alarm response |
+| **Water stations** | 1–3 | Comb spots for water spreading | Faster cooling on hot days |
+| **Comb renewal cycle** | 1–3 | Wax | Old comb replaced automatically over time (health) |
+
+### 36.2 Rules
+- Upgrades take **time and workers**: building too much at once starves other jobs (section 27).
+- The **hive site** limits some upgrades (a small cavity can't fit 10 comb levels; a thin tree can't insulate well).
+- Upgrades can be **damaged** by predators, disasters, disease and wax moth, and must be repaired.
+- **No purchase** speeds up, skips or buys upgrades.
+- When the colony **moves** (swarm, absconding), upgrades stay behind; the new home is built again (real). Knowledge (hive memory) moves with the bees.
+
+### 36.3 Mind upgrades (knowledge, not buildings)
+The hive mind grows through what it learns:
+| Mind upgrade | Unlocked by | Effect |
+|---|---|---|
+| **Wider memory** | Codex pages, Legend bees | More patches and routes remembered, slower fading |
+| **Faster consensus** | Successful quorum decisions | Faster swarm and house-hunting decisions |
+| **Sharper senses** | Learned scents and signals | New scents recognised faster |
+| **Calm mind** | Long periods of high unity | Less panic after attacks; recovers faster |
+
+---
+
+## 37. Hive decorations
+
+Decorations make the hive **personal and beautiful**. They **never change stats** (no pay-to-win). Everything looks natural, made from real hive and nature materials.
+
+### 37.1 Types
+| Type | Examples |
+|---|---|
+| **Comb colour and patterns** | Wax tinted by pollen colours (real: comb takes colour from pollen and propolis); hexagon patterns |
+| **Propolis art** | Resin patterns on walls, entrance swirls, amber-like glow |
+| **Entrance style** | Carved bark, moss and lichen around the entrance, flower petals at the landing area |
+| **Queen look** | Crowns, wing shimmer, colour variants for the queen |
+| **Bee looks** | Wing patterns, trails, body tints (also used in Swarm Storm) |
+| **Lighting** | Sunbeams through cracks, amber honey glow, warm brood glow |
+| **Sounds** | Special hive hum tones (subtle) |
+
+### 37.2 Trophies and memories (earned only)
+| Trophy | Earned by |
+|---|---|
+| **Family tree wall** | Queen line and kin bonds (section 22) shown as a carving in the comb |
+| **Legend memorials** | A small mark for every Legend bee (section 34) |
+| **Easter egg relics** | Unique items from first-finder eggs (section 15) |
+| **Survival marks** | Survived a bear, a flood, a hard winter |
+| **Season crowns** | Swarm Storm season ranks (section 13) |
+| **Codex gallery** | Rare flowers pressed in wax, pollen colour collection |
+
+### 37.3 How players get decorations
+| Source | Notes |
+|---|---|
+| **Earned** | Adventures, achievements, Easter eggs, trophies – often the rarest |
+| **Shop** | Cosmetic items with Royal Jelly (section 10) |
+| **Season pass** | Themed sets each month |
+| **Brand partners** | Free sponsored decorations, optional (section 10.1) |
+| **Crafted** | Some decorations made from your own resources (e.g. a propolis pattern costs resin) |
+
+### 37.4 Showing your hive
+- **Visits:** friends, allies and kin can fly in and see your hive (only allowed hives; guards check scent).
+- **Hive photo mode:** macro-style photos of your comb, queen and bees.
+- **Weekly hive gallery:** most beautiful hives chosen by player votes (cosmetic rewards only).
