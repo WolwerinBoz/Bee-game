@@ -57,6 +57,8 @@ patch = {
   nectar, maxNectar,           // finite
   refillPerDay,                // slow regrowth
   bloomSeasons: ["spring", "summer"],
+  flower: "clover",            // species → quality (section 17)
+  quality: { sugar, protein, aminoBalance, special, toxin },
   ownerHiveId | null,          // who controls it
   control: { [hiveId]: foragerCount }  // contest strength
 }
@@ -713,3 +715,110 @@ Tiers come from **skill and knowledge, never from money or play time**.
 - **Sage Council:** top puzzle-solvers can create new community puzzles (reviewed automatically and voted on by players).
 - **Science partners:** real bee researchers or schools can add puzzles to the codex.
 - Optional website/forum for theories, with spoiler tags; no in-game chat (section 14.1).
+
+
+---
+
+## 17. Food quality and hive growth
+
+What your bees eat shapes **how your hive grows**. Every flower choice matters, and the effects show up later, so players must plan.
+
+### 17.1 Food values of each flower
+
+| Value | Comes from | Real range |
+|---|---|---|
+| **Sugar** | Nectar concentration | 10%–70% |
+| **Protein** | Pollen | ~10%–40% |
+| **Amino balance** | Pollen quality (essential amino acids) | poor → complete |
+| **Special** | Some flowers: antibacterial, antioxidant, propolis resin | yes/no |
+| **Toxin** | Natural plant toxins or pesticide on farm crops | none → dangerous |
+
+**Example flowers**
+
+| Flower | Sugar | Protein | Special / risk | Where |
+|---|---|---|---|---|
+| Clover | Medium | Medium | Reliable, everywhere | Garden, field |
+| Lavender | High | Low | Calming: gentler bees | Garden, town |
+| Dandelion | Low | Medium | Early spring lifeline | Everywhere |
+| Sunflower | Medium | Low, poor amino | Big but "fast food" | Farm |
+| Willow | Medium | High | Best early-spring pollen | Pond, forest |
+| Buckwheat | Medium | Medium | Dark honey, antioxidants: health | Farm |
+| Heather | High | Medium | Strong winter honey | Mountain |
+| Tree resin (poplar) | – | – | Propolis: hive immunity | Forest |
+| Rhododendron | High | Medium | **Toxic nectar**: sick bees | Town, forest |
+| Farm crop (sprayed) | High | Medium | **Pesticide**: confused foragers, deaths | Farm |
+| Honeydew (aphid sugar on trees) | High | None | Bad for winter: sick bees if overwintered on it | Forest |
+
+### 17.2 Hive nutrition meters
+The hive tracks four meters from the last ~2 weeks of food brought in:
+
+```
+Energy     ███████░░░  (sugar stored and coming in)
+Protein    █████░░░░░  (pollen protein × amino balance)
+Diversity  ████████░░  (number of different flower species)
+Purity     █████████░  (low toxin and pesticide)
+```
+
+### 17.3 What nutrition changes
+
+| Effect | Driven by |
+|---|---|
+| **Flight time and range** of foragers | Energy + nectar sugar carried (high sugar = longer flights per load) |
+| **Bee lifespan** | Protein + diversity during larval stage and as young nurses |
+| **Brood speed and survival** | Protein (nurses need pollen to make jelly) |
+| **Queen laying rate** | Protein + royal jelly quality |
+| **Wax building speed** | Energy (bees burn honey to make wax) |
+| **Immunity / disease resistance** | Diversity + special flowers + propolis |
+| **Temperament** | Purity (stressed, poisoned bees are more aggressive) + lavender-type calm |
+| **Winter survival** | Honey type stored: heather/clover good, honeydew bad |
+| **Navigation and dance accuracy** | Purity: pesticide makes foragers get lost and dance wrong |
+
+### 17.4 Delayed effect (generations)
+- A bee's body is built **while she is a larva**. Food in the hive during those days sets her lifelong stats.
+- Effects appear **about 3 weeks later** (2–3 game days), when that generation hatches and starts working.
+- The hive shows **generations** in different colours, so players can see "the clover generation" and "the sunflower generation" and compare.
+
+```
+Today's pollen  →  larvae fed (days 3–9)  →  bees hatch (day 21)  →  work with those stats for life
+```
+
+### 17.5 Choices shape the hive ("hive paths")
+There is no single best flower. Different food plans create different hives:
+
+| Path | Food focus | Result | Weakness |
+|---|---|---|---|
+| **Swift** | High-sugar nectar | Long flights, far exploring, fast foraging | Weak brood, shorter lives |
+| **Nursery** | High-protein pollen | Fast growth, big brood, strong queen laying | Less honey stored |
+| **Healer** | Diversity + propolis + special flowers | Healthy, long-lived, disease-resistant | Slower growth |
+| **Builder** | Large sugar income | Fast comb building, quick hive levels | Average bees |
+| **Winter-ready** | Heather/clover honey stored | Survives long winters, strong spring start | Slower summer |
+| **Fast food** (trap) | One big monoculture crop | Quick boom | Poor bees, low immunity, pesticide risk |
+
+Players can mix paths and change them by season.
+
+### 17.6 Trade-offs and decisions
+- **Near vs far:** close flowers are cheap but often low quality; rich flowers may be far, cost energy, or sit in rival territory (R3).
+- **Abundance vs quality:** a huge sprayed farm field fills honey fast but lowers Purity.
+- **Now vs later:** protein today pays off in 3 weeks; sugar today pays off now.
+- **Season timing:** willow and dandelion in early spring are critical; missing them slows the whole year.
+- **Pollen colour:** bees bring pollen in different colours (yellow, orange, blue-grey…). Expert players read a returning forager's pollen colour to know which flower she visited (real beekeepers do this).
+
+### 17.7 Formulas (first version, balanced later with Remote Config)
+```js
+// per generation, fixed at hatching
+lifespanDays  = base * (0.6 + 0.4*protein) * (0.8 + 0.2*diversity) * (0.7 + 0.3*purity)
+flightRangeKm = base * (0.7 + 0.3*energy)  * nectarSugarCarried
+immunity      = 0.4*diversity + 0.3*special + 0.3*purity
+dancingError  = baseError * (1 + 2*(1 - purity))      // pesticides → wrong dances
+
+// hive
+layRate       = queen.layRate * (0.5 + 0.5*protein)
+waxPerDay     = workers.builders * energy
+winterSurvival= honeyStored * honeyWinterQuality
+```
+
+### 17.8 Ties to other systems
+- **Queen succession:** a daughter queen raised in a high-protein period is stronger.
+- **Ally hives:** can share rare flower patches (diversity bonus).
+- **Easter eggs and codex:** discovering every flower's values fills science pages.
+- **Swarm Storm:** not affected (everyone equal).
