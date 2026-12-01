@@ -163,55 +163,182 @@ On her mating flight she mates with drones from nearby hives, and her traits are
 
 ---
 
-## 6. Game loop (server tick)
+## 6. Daughter (ally) hives
 
-```
-every tick:
-  clock.advance()                 // time, season, weather
-  for patch in patches: patch.refill()
-  for hive in hives:
-     brood.develop()              // egg → larva → pupa → bee
-     bees.age()                   // job by age: nurse → builder → guard → forager
-     foragers.collect()           // pull from patches; contest if shared
-     honey.consume()              // eat, heat/cool
-     checkSwarm()                 // R4
-     if hive.type != "player": ai.decide()   // trade, defend, patch fight, raid
-  resolveFights()
-  updateRelations()
-  save()
-```
+Ally hives are **run automatically by AI**. The player never controls them (R1), but has light influence.
+
+### What an ally hive does on its own
+- Forages, raises brood, grows.
+- Defends itself and **comes to help when you are raided**.
+- Explores and **shares new flower patches** with you.
+- Sends **honey gifts** sometimes.
+- Swarms when big enough → **granddaughter hive** (family tree grows).
+
+### Personality comes from the old queen
+| Queen trait | Ally behaviour |
+|---|---|
+| Gentle | Trades a lot, sends more gifts |
+| Strong guards | Fast, strong defender |
+| Hard worker | Grows fast, finds more flowers |
+| Explorer | Reveals more of the map for you |
+
+### Player influence (not control)
+| Action | Effect |
+|---|---|
+| Visit | Fly there, see its comb, bees and queen |
+| Send help | Gift honey or workers |
+| Request | "Help defend", "share honey", "scout the forest" – it may accept or refuse |
+| Answer its requests | "Hornets attacking! Help!" – raises bond |
+| Seasonal focus | Grow / defend / explore – advice the AI follows its own way |
+
+### Bond level (1–5)
+Relation is locked friendly; **bond** grows as you help each other.
+- Bond 1: shares flower locations
+- Bond 3: honey gifts, defends you
+- Bond 5: sends workers to you in emergencies
+
+### Optional extras
+- **Adoption:** a friend who joins (or loses their hive) can adopt one of your ally hives as *their* one hive. R1 still holds.
+- **Legacy:** if your hive dies, you can continue as one of your ally hives. Your family line survives.
 
 ---
 
-## 7. Code structure (planned)
+## 7. Engagement and exploration
+
+### Attachment
+- **Named queens** with portraits and traits.
+- **Queen family tree** of all successions and ally hives across the map.
+- **Visible growth:** comb fills, entrance gets busier, decorations.
+- **Hive journal** written automatically ("Day 12 – first raid repelled").
+- **Real stakes:** surviving winter.
+- **Friends** as neighbours.
+
+### Curiosity
+- **Fog of war:** map starts dark, scouts reveal it.
+- **Hidden places:** hollow oak with an abandoned hive, old greenhouse (winter flowers), the "silent field" mystery, golden night flower, ant tunnels.
+- **Flower codex:** ~100 flowers by zone, season, weather and time; set bonuses.
+- **Other creatures:** butterflies (hints), ants (trade/steal), spiders, birds, hornets, a legendary bear.
+- **Lore:** clues, lost bees with stories, ruins of old hives.
+
+### Something new every day
+| When | What |
+|---|---|
+| Daily | New blooms, weather forecast, morning report, a wandering visitor, 3 optional daily tasks |
+| Weekly | Hornet invasion (everyone defends), super bloom, big storm, weekly leaderboard |
+| Seasons | 1 season = 1 real week (1 year = 1 month). Spring growth/swarms, summer peak and patch fights, autumn scarcity/raids, winter survival |
+| Always | Hive works while you are away; ally hives send messages |
+
+### Healthy play
+- Missing a day never destroys your hive (protected winter reserve, auto-foraging).
+- No punishing streaks; daily tasks are bonuses.
+
+---
+
+## 8. Platform and tech stack
+
+**Mobile (Android + iOS), realistic 3D, fully managed backend – no database or server to maintain.**
+
+```
+📱 Unity 6 (URP) mobile game
+   ├── Unity Gaming Services (managed)
+   │     Authentication · Cloud Save · Cloud Code · Economy
+   │     Triggers/Scheduler · Leaderboards · Friends · Remote Config
+   ├── Google Play Games (Android) / Game Center (iOS) – sign-in, achievements
+   └── Firebase – push notifications, analytics, crash reports
+```
+
+| Design feature | Handled by |
+|---|---|
+| One player = one hive | UGS Authentication + Google/Apple sign-in |
+| Hive state, honey, bees | Cloud Save + Economy |
+| Rules R1–R4, raids, swarms, AI hives | Cloud Code |
+| Daily blooms, weekly events, seasons | Triggers/Scheduler + Remote Config |
+| Friends, adoption | Friends |
+| Leaderboards, achievements | Leaderboards + Google Play Games / Game Center |
+| Alerts ("Your hive is under attack!") | Firebase Cloud Messaging |
+
+Alternatives if needed: **PlayFab** (strong live-ops), **Heroic Cloud** (managed Nakama, for real-time multiplayer later).
+
+**Realistic 3D assets:** Unity Asset Store, Fab (Quixel Megascans), SpeedTree. Bee-scale look = macro photography: shallow depth of field, soft sunlight, big detailed flowers.
+
+---
+
+## 9. Game logic: calculate on open (no constant tick)
+
+No server runs 24/7. A hive's state is calculated **when it is needed**:
+
+```
+Player opens the game (or another player interacts with the hive)
+  → Cloud Code reads lastUpdate (e.g. 8 hours ago)
+  → simulates 8 hours in one step:
+       clock / season / weather
+       patch refill
+       brood develops (egg → larva → pupa → bee)
+       bees age (nurse → builder → guard → forager)
+       foragers collect from patches
+       honey consumed (food, heating/cooling)
+       swarm check (R4)
+       ally/AI hive decisions
+  → saves new state + lastUpdate = now
+  → returns the morning report
+```
+
+Shared actions (patch fights, raids, defending allies) are **Cloud Code calls** that first bring both hives up to date, then resolve. World-wide events (daily blooms, weekly invasions) run on **scheduled triggers**.
+
+---
+
+## 10. Monetization (fair, not pay-to-win)
+
+Because players attack each other, **money must never buy combat power**. Paying buys looks, comfort and supporting the game.
+
+| Revenue | What players get | Notes |
+|---|---|---|
+| **Cosmetics** | Hive skins, comb patterns, entrance decorations, queen crowns/colours, bee trail effects | Main income. No gameplay effect. |
+| **Season pass** | Each in-game season (1 week) or each month: free track + paid track with cosmetics, codex pages, journal themes | Steady income. |
+| **Premium / no-ads** | One-time purchase: removes ads, extra journal pages, more hive save slots for photos | Simple and liked by players. |
+| **Rewarded ads (optional)** | Watch an ad for a small, non-combat bonus: extra scout flight, reveal one fog area, cosmetic token | Player chooses; never forced. |
+| **Convenience (careful)** | Extra queue slot for building comb | Small advantage only, with a cap. |
+
+**Never sell:** guards, attack power, raid shields, honey that can be used in raids.
+
+Notes:
+- App stores take 15–30% of purchases.
+- Start with cosmetics + season pass; add others after launch based on player data.
+
+---
+
+## 11. Code structure (planned)
 
 ```
 bee-game/
-├── client/                 # browser game
-│   ├── index.html
-│   ├── src/
-│   │   ├── main.js         # boot, game loop
-│   │   ├── render/         # map, bees, hive view, UI
-│   │   ├── input/          # flying controls
-│   │   └── net/            # talks to server
-├── server/
-│   ├── src/
-│   │   ├── index.js        # server entry, websockets
-│   │   ├── world/          # seed generation, zones, patches, clock
-│   │   ├── hive/           # hive model, brood, bees, storage
-│   │   ├── systems/        # foraging, combat, relations, swarming
-│   │   ├── ai/             # AI and ally hive behaviour
-│   │   └── auth/           # login
-│   └── db/                 # saved worlds, players, hives
-├── shared/                 # rules and constants used by both sides
-│   ├── rules.js            # R1–R4 checks
-│   └── constants.js        # capacity, rates, scores
+├── unity/                    # Unity 6 project (mobile client)
+│   └── Assets/
+│       ├── Scripts/
+│       │   ├── Flight/       # bee flying controls
+│       │   ├── World/        # zones, patches, fog of war, day/night, weather
+│       │   ├── Hive/         # hive interior view, brood, jobs
+│       │   ├── UI/           # HUD, energy bar, morning report, codex
+│       │   └── Services/     # UGS, Google Play Games/Game Center, Firebase
+│       ├── Art/              # models, flowers, terrain
+│       └── Scenes/
+├── cloud-code/               # rules run on Unity Gaming Services
+│   ├── simulate.js           # calculate-on-open (section 9)
+│   ├── rules.js              # R1–R4 checks
+│   ├── combat.js             # patch fights, raids
+│   ├── swarm.js              # queen succession, ally hives
+│   ├── ai.js                 # AI and ally hive decisions
+│   └── events.js             # daily/weekly scheduled events
+├── config/                   # Remote Config values (rates, capacities, scores)
 └── GAME_DESIGN.md
 ```
 
-## 8. Build order
-1. Single-player: world from a seed, one hive, foraging, energy, growth.
-2. AI hives, relations, patch fights, raids.
-3. Queen succession → ally hives.
-4. Login and multiplayer.
-5. Seasons, events, balancing.
+## 12. Build order
+1. Unity: 3D bee flight, one flower field, nectar collection, energy bar, hive.
+2. UGS sign-in + Cloud Save (one hive per player).
+3. Cloud Code: calculate-on-open simulation, growth, levels.
+4. AI hives, relations, patch fights, raids.
+5. Queen succession → ally hives.
+6. Fog of war, flower codex, daily/weekly events, seasons.
+7. Friends, leaderboards, push notifications.
+8. Cosmetics shop and season pass.
+9. Soft launch in one country → balance → global launch.
