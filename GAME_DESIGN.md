@@ -2098,3 +2098,151 @@ Decorations make the hive **personal and beautiful**. They **never change stats*
 - **Visits:** friends, allies and kin can fly in and see your hive (only allowed hives; guards check scent).
 - **Hive photo mode:** macro-style photos of your comb, queen and bees.
 - **Weekly hive gallery:** most beautiful hives chosen by player votes (cosmetic rewards only).
+
+---
+
+## 38. Rival colony AI
+
+AI hives are **real colonies following the same rules as players**: same food, health, seasons, weather, predators and limits. **They never cheat** (no free honey, no hidden map knowledge).
+
+### 38.1 Who uses this AI
+| Hive | AI role |
+|---|---|
+| **Wild AI hives** | Full AI: neutral or rival neighbours |
+| **Ally hives** (old queens, section 6) | Same AI, but locked friendly, follows the player's seasonal focus |
+| **Offline player hives** | **Autopilot**: uses the player's priorities; **defends only**, never starts raids or patch fights on its own |
+
+### 38.2 Personality (from genes, not random)
+Each AI colony's personality comes from its **queen's traits** (section 22) and changes when the queen changes.
+| Trait | Low | High |
+|---|---|---|
+| **Aggression** | Avoids fights | Raids and contests patches readily |
+| **Expansion** | Stays small, safe | Builds and claims territory fast |
+| **Caution** | Takes risks | Avoids danger, strong guards |
+| **Cooperation** | Keeps to itself | Trades, helps, accepts peace |
+| **Curiosity** | Uses known patches | Scouts far, finds new patches |
+
+Common types that appear: 🌼 **Peaceful trader**, 🛡️ **Territorial defender**, ⚔️ **Opportunist raider**, 🧭 **Explorer**, 🐢 **Survivor** (very cautious).
+
+### 38.3 How an AI colony decides (needs-based "utility AI")
+Every decision step, the colony scores each possible action by its **current needs** and picks the best (with a little randomness, like real bees).
+
+**Needs**
+| Need | Measured by |
+|---|---|
+| Food | Honey/pollen stores vs. what the season requires (section 28) |
+| Space | Comb free vs. population |
+| Safety | Recent attacks, predators nearby, guard strength |
+| Health | Mites, disease, purity |
+| Growth | Population vs. capacity, season |
+| Reproduction | Crowding + season → swarm/succession |
+
+**Actions**
+| Action | Chosen when |
+|---|---|
+| Forage known patches | Default |
+| Scout for new patches | Food low or patches fading; high curiosity |
+| Claim / contest a patch | Food low + strong + patch owned by non-friendly hive |
+| Robbing raid | Dearth period, low food, a weaker non-friendly target known (R3 rules) |
+| Strengthen defence | Threats seen, autumn, hornet season |
+| Trade / gift | High cooperation, surplus honey |
+| Ask allies for help | Under attack or hungry |
+| Quarantine | Disease detected |
+| Swarm / succession | Crowded, spring, strong colony |
+| Abscond (leave) | Home destroyed or hopeless conditions |
+
+```js
+score(action) = Σ needWeight[n] * actionHelps[action][n] * personality[action]
+              - risk(action) * caution
+              + noise(0.1)
+```
+
+### 38.4 What AI colonies know (fair fog of war)
+- AI colonies only know what **their own scouts found** (they have their own fog of war and hive memory).
+- They see your hive's strength only by **scouting it** (robber scouts testing your guards, real behaviour).
+- They **remember**: who raided them (grudge), who helped them (gratitude), which patches were dangerous.
+- Memory fades over time, like hive memory (section 34.3).
+
+### 38.5 Escalation ladder (rivals don't attack out of nowhere)
+```
+1. Presence     – rival scouts appear at your patches (rival scent, footprint marks)
+2. Probing      – single robber scouts test your entrance guards
+3. Patch contest – rival foragers crowd a patch you own
+4. Raid         – robbing raid (only under R3 conditions)
+5. Feud         – repeated raids while the grudge stays high
+```
+**De-escalation:** gifts, helping them against hornets, a kin bond through mating (section 22), or simply time.
+
+**Every step has signs the player can read** (scents, sounds, more foreign bees, alarm marks). No text warnings – observing gives time to prepare.
+
+### 38.6 Smart, not unfair
+- **Opportunism:** rivals target weak hives (few guards, sick, after a disaster) – but robbing a sick hive can bring disease home, and the AI weighs that risk.
+- **Seasons:** more aggression in the autumn dearth, peace in winter (no raids), expansion in spring.
+- **Bees don't lie:** AI never fakes dances or scents (except predators like the hawkmoth).
+- **Limits apply equally:** raid cooldowns, new-player shield, protected winter reserve.
+- **Gentle near beginners:** AI hives close to new players' start areas are more peaceful; aggressive ones live further out.
+
+### 38.7 AI groups
+- AI hives form **kin bonds** through matings like players.
+- Kin AI hives **defend each other** and may join a player's kin network.
+- In **hornet season**, AI and player hives temporarily cooperate against the common enemy.
+
+---
+
+## 39. Predator and enemy AI
+
+Every predator has **its own behaviour, senses and weaknesses**, based on the real animal. Every one can be **beaten or avoided by observing**.
+
+### 39.1 Predator senses
+| Sense | Used by | Player counter |
+|---|---|---|
+| **Vision (movement)** | Birds, dragonflies, mantis, robber flies | Fly low, use cover, approach from behind |
+| **Ambush (waiting)** | Crab spider, mantis, frogs | Look before landing, UV and scent views |
+| **Smell** | Bear (honey), hornets (hive scent marks), ants (trails), skunk | Seal honey, propolis, reduce entrance, keep hive clean |
+| **Vibration / web** | Spiders in webs | Avoid webs; struggle fast if caught |
+
+### 39.2 Behaviour per predator (state machines)
+| Predator | Behaviour loop |
+|---|---|
+| **Crab spider** | Choose flower (most visited) → **change colour over game days to match it** → wait → strike when a bee lands close → move to new flower when visits drop |
+| **Birds** | Patrol areas with bee traffic → circle high → **shadow appears** → dive → miss → circle again; learn hot routes |
+| **Dragonfly** | Hunt over open water → **predict your flight path** and intercept → rest on reeds |
+| **Praying mantis** | Sit still on a flower → turn head toward movement → strike in range |
+| **Beewolf** | Patrol sandy areas → chase single bees → carry them away |
+| **Frogs** | Wait at pond edge / under hive at night → tongue strike at low bees |
+| **Hornets** | **Scout** finds a hive → **hawking:** hover at the entrance, catch returning foragers → if hive is weak, **mark it with scent** → **group attack** (real giant hornet behaviour) |
+| **Wasps** | Look for weak hives and tired bees → rob honey → recruit more wasps |
+| **Hawkmoth** | Night → copy colony scent → squeak → slip past guards → drink honey → leave |
+| **Ants** | Scout finds honey smell → **lay a scent trail** → stream of ants follows → raid |
+| **Skunk / badger** | Night → scratch entrance → eat guards who come out → repeat on following nights |
+| **Mice / woodpecker** | Winter → find weak or poorly insulated hives |
+| **Bear** | Rare → walks through a region following **the strongest honey smell** → breaks open the best-smelling reachable hive |
+
+### 39.3 Predators learn and adapt
+- **Traffic heatmap:** the server records where bees fly most; birds and spiders move toward hot spots each game day.
+- **Hornets remember** hives that were easy and return.
+- **Success makes them bolder:** a predator that catches many bees stays; one that keeps failing moves away.
+- **Players can exploit this:** vary routes, lure predators away from your patches, let rivals' busy routes attract the birds.
+
+### 39.4 Ecosystem (predator populations)
+- Each zone has predator populations that grow and shrink with food and season (simple food chain).
+- More bees → more predators follow; overhunted areas → predators decline.
+- Weather affects them (birds stay low in rain, hornets peak in late summer, frogs sleep in winter).
+- Some predators eat other predators (birds eat dragonflies and spiders), so the world balances itself.
+
+### 39.5 Fair enemy design
+| Rule | Why |
+|---|---|
+| **Every attack is telegraphed** (shadow, sound, smell, movement) | Skill, not luck |
+| **Every predator has a counter** | Thinking beats danger |
+| **Difficulty by zone and season**, not hidden levels | Predictable world |
+| **Beginners' garden is safer** | Learning space |
+| **Offline hives defend automatically** (section 19.7) | No unfair losses |
+
+### 39.6 Technical
+| Part | Where it runs |
+|---|---|
+| Nearby predators (what you see and dodge) | **Phone:** Unity behaviour trees, seeded by the server so all players see the same predator in the same place |
+| Predator populations, heatmaps, hive attacks | **Server:** Cloud Code, calculated on open / scheduled |
+| AI colony decisions | **Server:** utility AI, calculated when someone interacts with that hive or on a schedule |
+| Multiplayer sync | Predator positions shared for players in the same area |
