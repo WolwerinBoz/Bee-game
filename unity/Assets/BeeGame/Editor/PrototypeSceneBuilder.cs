@@ -19,11 +19,18 @@ namespace BeeGame.Editor
         private const string ScenePath = Root + "/Scenes/Phase1Prototype.unity";
         private const string MaterialFolder = Root + "/Materials";
 
+        public const string PrototypeScenePath = ScenePath;
+
         [MenuItem("BeeGame/Build Phase 1 Prototype Scene")]
         public static void Build()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            BuildScene();
+        }
 
+        /// <summary>Builds and saves the prototype scene without any dialogs (used by cloud builds).</summary>
+        public static void BuildScene()
+        {
             EnsureFolder(Root + "/Scenes");
             EnsureFolder(MaterialFolder);
 

@@ -30,7 +30,11 @@ unity/Assets/BeeGame/
 Scale: **1 Unity unit = 10 cm** (`WorldScale.UnitsPerMeter`). A bee is ~0.15 units long.
 Axes: X = east, Y = up, Z = north.
 
-## Set up (one time)
+## No PC? Build in the cloud
+
+See **[CLOUD_BUILD.md](CLOUD_BUILD.md)**: Unity Build Automation builds an Android app from this repository, set up from a phone browser.
+
+## Set up on a PC (one time)
 
 1. Install **Unity Hub** and **Unity 6 (6000.0 LTS)** with **Android Build Support** (and **iOS Build Support** on a Mac).
 2. In Unity Hub: **Add → Add project from disk** → choose this `unity` folder. Open it with Unity 6.
