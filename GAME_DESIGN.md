@@ -1874,3 +1874,102 @@ These are short (1–3 minutes) and teach how the hive works.
 ### 33.7 Why it matters
 - The colony is the strategy; **the single bee is the adventure**.
 - What a bee discovers, brings or loses changes the whole colony, so every adventure has real consequences.
+
+---
+
+## 34. Experience and level system
+
+Bees live short lives (a summer worker ~42 game days ≈ 3.5 real days), so experience works on **three layers**: the individual bee, the colony's memory, and the player.
+
+```
+Bee experience  (short life, learned by doing)
+      │ shared by dancing and scent before she dies
+      ▼
+Hive memory     (lasts across generations)
+      │
+Player mastery  (the real person's knowledge: tiers, codex, titles)
+```
+
+### 34.1 Bee experience (individual)
+**Learning by doing** (real: bees get better with practice). XP goes into the skill that was used; there are no points to spend.
+
+| Skill | Improved by | Effect (max bonus) | Real basis |
+|---|---|---|---|
+| **Navigation** | Flying routes, cloudy-day flights, returning home | Fewer wrong turns, remembers more landmarks, better sun compass in clouds | Bees learn landmarks and sun movement |
+| **Flower handling** | Visiting the same flower type | Faster nectar/pollen collection on that flower (up to +30%) | Bees get faster on complex flowers with practice |
+| **Dance precision** | Dancing and being followed successfully | More accurate dances, more recruits | Experienced dancers are more precise |
+| **Danger sense** | Escaping predators, spotting spiders | Notices camouflage earlier, faster reactions | Bees learn to avoid dangerous flowers |
+| **Flight efficiency** | Long or loaded flights | Less energy per km (up to +20%) | – |
+| **Guarding** | Scent checks, fights | Catches fake scents (hawkmoth), better heat-balling | Older guards are better |
+| **Building / nursing** | Inside work | Faster, less waste | – |
+
+**Bee ranks** (from total XP):
+| Rank | Look |
+|---|---|
+| Novice | – |
+| Skilled | Small mark on her profile |
+| Expert | Faint glow on wings in the hive view |
+| Veteran | Name + title in the journal |
+| **Legend** | Rare. Survived many adventures; remembered forever |
+
+### 34.2 Body vs. experience (real trade-off)
+- Experience **grows** with age; the body **declines**: wings fray, energy drops (section 33.1).
+- So every bee has a **peak**: experienced but still strong. Players decide when to use her for big adventures.
+- Good food in her larval days (section 17) = a longer, stronger peak.
+
+### 34.3 Hive memory (lasts across generations)
+What a bee learns is **lost when she dies unless she shares it**. Sharing happens the real way:
+
+| Knowledge | Shared by |
+|---|---|
+| Flower patch locations and quality | **Waggle dance** |
+| Danger spots | **Stop signal** + alarm scent |
+| Good scents (which smell = good food) | Food sharing: other bees taste and smell what she brought (real) |
+| Routes and landmarks | Followers fly the route after her dance |
+| Flower clock (what opens when) | Repeated dances at the right times |
+
+- Hive memory = **map, patches, routes, danger spots, learned scents, flower clock**.
+- **Memory fades** if not refreshed (flowers change, predators move), so scouts must keep checking.
+- **Share before it's too late:** an old Veteran who found something great should dance it before her last flight. Unshared discoveries die with her.
+- **Legend legacy:** when a Legend dies, her best route or discovery is kept **permanently** in hive memory.
+
+### 34.4 Queen experience
+- A queen's laying improves in her first year, peaks, then declines with age (real).
+- Queens that survive many seasons, winters and disasters earn **queen titles** ("the Winter Queen"), shown in the family tree.
+- The queen's genes (section 22) decide the starting talents of all her daughters (e.g. a line of fast learners or good navigators).
+
+### 34.5 Player mastery (the real person)
+The most important level is **what the player knows**: reading dances, weather signs, scents, hive sites, diseases.
+- **Depth tiers** (section 16): Forager → Scout → Navigator → Scholar → Sage, earned by skill.
+- **Codex** completion (flowers, predators, diseases, scents, signals, weather signs).
+- **Titles** from adventures and Easter eggs.
+- Player mastery unlocks **areas and knowledge**, not power.
+
+### 34.6 XP sources (first version)
+| Action | XP | Notes |
+|---|---|---|
+| Successful foraging trip | Small | Less for the same easy flower repeatedly |
+| New flower type / new zone | Medium | Discovery rewarded most |
+| Dance followed by others who found the food | Medium | Rewards accurate sharing |
+| Escape from a predator | Medium | |
+| Correct diagnosis, correct scent learned | Medium | Player + bee |
+| Successful adventure (section 33) | Large | Scaled by difficulty and danger |
+| Defending the hive | Medium–large | |
+| Surviving a storm, winter flight | Medium | |
+
+**Anti-grind:** repeating the same easy action gives less and less XP (novelty factor). Thinking and exploring give the most.
+
+### 34.7 Fairness
+- Bonuses are **moderate** (max ~20–30%), so **player skill matters more than bee level**.
+- **No purchase gives XP**, ranks or hive memory.
+- **Swarm Storm** ignores bee levels (everyone equal).
+- When a high-level bee dies, the colony doesn't collapse: hive memory and new bees carry on.
+
+### 34.8 Formulas (first version)
+```js
+skillGain   = baseXP * difficulty * novelty          // novelty drops with repetition
+skillBonus  = maxBonus * (1 - Math.exp(-skillXP / k)) // fast early, slow later
+bodyFactor  = generation.quality * (1 - wingWear) * ageCurve(age)
+performance = baseStat * (1 + skillBonus) * bodyFactor
+memoryStrength(t) = strength0 * Math.exp(-t / refreshTime)   // fades unless re-danced
+```
