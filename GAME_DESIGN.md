@@ -1161,13 +1161,13 @@ The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but
 ### 22.5 The drone chase
 - **Online players** can fly one of their drones in the chase: a short, fast flight following the queen high in the air, dodging birds and other drones.
 - **Offline hives** send drones automatically; their chance is based on drone energy and health.
-- The 10–20 winners are chosen by **speed, energy and fitness**, with a limit of **max 3 drones from one hive** so the queen gets genetic variety.
+- The 10–20 winners are chosen by **speed, energy and fitness**, from **3 to 5 different hives** (max 4 drones from one hive), so the queen gets genetic variety and the kin bond limit (5) is never exceeded.
 - Bad weather or a bird attack can end the flight early (fewer mates, weaker queen).
 
 ### 22.6 Results
 **For the queen's hive**
 - The new queen's traits = old queen line + mixed traits from all father hives (hygienic, grooming, gentleness, laying rate, foraging drive).
-- More fathers = more genetic diversity = better colony health (real).
+- More father hives (up to 5) = more genetic diversity = better colony health (real).
 - The family tree shows every father hive.
 
 **For father hives**
@@ -1185,8 +1185,8 @@ The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but
 
 ### 22.8 Anti-abuse
 - Each queen mates **once in her life**; mating flights can't be spammed.
-- **Father bonds** (your drones fathered another hive's queen) are limited to **5 active** at once, so no player becomes "friends with everyone" to avoid all attacks (see 22.10).
-- Max 3 drones per hive per flight.
+- **Maximum 5 kin bonds per hive in total** (queen bonds + father bonds), so no player becomes "friends with everyone" to avoid all attacks (see 22.10).
+- Max 4 drones per hive per flight; a queen's fathers come from 3–5 hives.
 - All requirements, chase results and gene mixing are decided on the server.
 - No purchase affects drones, mating or genes.
 
@@ -1199,11 +1199,23 @@ The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but
 
 ### 22.10 Kin bond lifecycle and replacement
 
-**Two kinds of kin bond**
-| Bond | Created when | Limit |
+**Maximum 5 kin bonds per hive – in total.** Two kinds share the same 5 slots:
+
+| Bond | Created when | Slots |
 |---|---|---|
-| **Queen bond** | Your queen mates: all her father hives bond with your hive | All fathers of the current queen (usually 4–7 hives, because max 3 drones per hive) |
-| **Father bond** | Your drones father another hive's queen | Max **5 active** |
+| **Queen bond** | Your queen mates: her father hives (3–5) bond with your hive | 3–5 slots, **priority** |
+| **Father bond** | Your drones father another hive's queen | Whatever slots are left |
+
+```
+Kin bond slots:  [Q] [Q] [Q] [F] [F]      Q = queen bond, F = father bond
+                  └ your queen's fathers ┘ └ your drones fathered others ┘
+```
+
+**Slot rules**
+- **Queen bonds come first.** When your new queen mates and needs slots, father bonds are released to make room. You choose which (within 1 game day); if you don't, the oldest go.
+- **Sending drones needs a free slot.** If all 5 slots are full, your drones can only join a mating if you allow one father bond to be released when they win ("auto-release oldest" setting, or choose each time).
+- A hive with **5 queen bonds** can't send drones until its queen changes. A thinking trade-off: more fathers for your queen (better genes) vs. room to make friends with your drones.
+- **Fading bonds don't use a slot** (they still block attacks during the fade, see below).
 
 **A bond belongs to a queen, not to a hive.** It follows the queen's genes:
 
@@ -1223,7 +1235,8 @@ Your queen mates ──► queen bonds with her father hives (active)
 | **Succession (swarm)** | Old queen's bonds move to the ally hive she founds. Your hive: old bonds fade, new queen's bonds start |
 | **Queen dies** (predator, disease, old age) | Her bonds fade. Emergency queen is raised → her mating creates new bonds |
 | **Other hive's queen dies or is replaced** | Your father bond with that hive fades |
-| **Your drones win a mating while you already have 5 father bonds** | You must **release one** father bond within 1 game day (your choice – a thinking decision). If you don't choose, the **oldest** is released |
+| **New queen mates and slots are full** | Father bonds are released to make room for her queen bonds (your choice which, within 1 game day; otherwise the oldest) |
+| **Your drones win a mating while all 5 slots are full** | Only possible if you allowed release; one father bond is released (your choice, otherwise the oldest). Queen bonds are never released this way |
 | **Hive destroyed / absconds** | Bonds stay with the queen; the swarm keeps them in its new home |
 | **Player turns "Let my drones fly" off** | No new father bonds; existing ones stay until they end naturally |
 
