@@ -434,4 +434,86 @@ bee-game/
 6. Fog of war, flower codex, daily/weekly events, seasons.
 7. Friends, leaderboards, push notifications.
 8. Cosmetics shop and season pass.
-9. Soft launch in one country → balance → global launch.
+9. Multiplayer event mode "Swarm Storm" (section 13).
+10. Soft launch in one country → balance → global launch.
+
+---
+
+## 13. Multiplayer event: "Swarm Storm" (battle royale)
+
+A **separate, short, real-time match** next to the persistent world. Everyone starts equal, and there is no pay-to-win.
+
+### Match basics
+| | |
+|---|---|
+| Players | 40 bees per match |
+| Modes | Solo · Duo · Squad (4 bees = "mini swarm", play with friends) |
+| Length | 8–12 minutes (made for mobile) |
+| Map | Small realistic arenas: orchard, backyard, greenhouse, meadow. New map each week |
+| Start | All bees fly out from a hollow log; choose where to land |
+| Equal start | Your hive level, traits and purchases **do not count**. Cosmetics only |
+
+### The storm (shrinking safe zone)
+- A **cold rain front** closes in from the edges.
+- Outside the safe zone: wet wings, **energy drains fast**, slower flight.
+- The zone shrinks in 5 stages; the final circle is one big flower.
+
+### Energy is everything
+- Flying, dashing and fighting drain energy.
+- **Flowers** refill energy (limited, and they empty out as bees use them).
+- **Honey drops** in the arena: big refill, contested spots.
+- Out of energy → you drop to the ground and must crawl to a flower or be eliminated.
+
+### Pick-ups (found in the arena)
+| Pick-up | Effect |
+|---|---|
+| Pollen ball | Throw to blind/slow another bee for 2 s |
+| Propolis | Short shield |
+| Royal jelly | Full energy + speed boost |
+| Scent marker | Shows nearby enemies for 5 s (squad shares it) |
+| Wax | Build a small wall to block or hide |
+
+### Combat
+- **Sting dash:** charged dash; a hit knocks the other bee out of the air (they lose energy). No gore.
+- **Dodge roll** and **ram** (push).
+- Squad mates can **revive** a downed bee by feeding it nectar.
+- **Arena dangers:** hornets patrol, spider webs between plants, a bird swoops on bees flying too high, sprinkler bursts.
+
+### Winning
+- **Last bee/squad flying** wins the match ("Queen of the Storm").
+- Points also for eliminations, flowers visited, revives, so every player earns something.
+
+### Variants (rotate weekly)
+| Variant | Rule |
+|---|---|
+| **Honey Heist** | Collect the most honey and deliver it to your squad's drop point before the storm closes |
+| **Royal Escort** | Each squad protects a slow queen bee to the final flower |
+| **Hornet Night** | Everyone vs. waves of hornets, last survivors win (co-op feel) |
+| **Sponsor Cup** | Weekend tournament presented by a brand partner (section 10.1) |
+
+### Schedule
+- **Always on:** quick matches any time.
+- **Weekend events:** special variants and tournaments with leaderboards.
+- **Season finals:** end of each real month, top players of each region.
+
+### Rewards (no effect on raids or combat in the main world)
+- Cosmetics: bee skins, trails, hive decorations, titles, crowns.
+- Season pass progress.
+- Wax for **decoration** only, plus codex entries for rare arena flowers.
+- Ranked tiers: Larva → Worker → Forager → Guard → Queen.
+
+### Fair play
+- Server decides all hits, energy and pick-ups (server-authoritative), so no cheating.
+- Matchmaking by skill and by region (low ping).
+- Bots fill matches when not enough players are online, so matches start fast.
+- Leaving early = small rank penalty.
+
+### Tech (managed, no own servers)
+| Need | Service |
+|---|---|
+| Real-time match networking + hosted servers | **Photon Fusion** (Photon Cloud, server mode) |
+| Matchmaking, lobby, squads | Photon matchmaking + UGS Friends/Lobby |
+| Results, ranks, rewards | UGS Cloud Code + Leaderboards (save results after each match) |
+| Event schedule | Remote Config + Triggers |
+
+Alternative: Unity Netcode for GameObjects + a managed server host (e.g. Edgegap).
