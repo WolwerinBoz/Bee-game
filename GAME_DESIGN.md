@@ -225,7 +225,7 @@ Relation is locked friendly; **bond** grows as you help each other.
 |---|---|
 | Daily | New blooms, weather signs to read (section 20), morning report, a wandering visitor, 3 optional daily tasks |
 | Weekly | Hornet invasion (everyone defends), super bloom, big storm, weekly leaderboard |
-| Seasons | 1 season = 1 real week (1 year = 1 month). Spring growth/swarms, summer peak and patch fights, autumn scarcity/raids, winter survival |
+| Seasons | 1 season = 1 real week (1 year = 1 month), see section 23. Spring growth/swarms, summer peak and patch fights, autumn scarcity/raids, winter survival |
 | Always | Hive works while you are away; ally hives send messages |
 
 ### Healthy play
@@ -773,7 +773,7 @@ Purity     █████████░  (low toxin and pesticide)
 
 ### 17.4 Delayed effect (generations)
 - A bee's body is built **while she is a larva**. Food in the hive during those days sets her lifelong stats.
-- Effects appear **about 3 weeks later** (2–3 game days), when that generation hatches and starts working.
+- Effects appear **about 3 weeks later in bee time** (21 game days ≈ 42 real hours, see section 23), when that generation hatches and starts working.
 - The hive shows **generations** in different colours, so players can see "the clover generation" and "the sunflower generation" and compare.
 
 ```
@@ -1181,11 +1181,11 @@ The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but
 - **They cannot attack each other** (no patch fights, no raids) during the bond.
 - Kin hives can trade, share flower dances, and defend each other.
 - **Mating as peace:** two rival hives can end a rivalry when one's drones father the other's queen.
-- When the queen dies or is replaced, the bond fades slowly back to normal relations (unless the players keep it friendly).
+- When the queen dies or is replaced, the bond moves or fades (see 22.10).
 
 ### 22.8 Anti-abuse
 - Each queen mates **once in her life**; mating flights can't be spammed.
-- A hive can be in at most **5 active kin bonds** at once, so no player becomes "friends with everyone" to avoid all attacks.
+- **Father bonds** (your drones fathered another hive's queen) are limited to **5 active** at once, so no player becomes "friends with everyone" to avoid all attacks (see 22.10).
 - Max 3 drones per hive per flight.
 - All requirements, chase results and gene mixing are decided on the server.
 - No purchase affects drones, mating or genes.
@@ -1196,3 +1196,124 @@ The queen's owner may **raise** the minimums (e.g. require hygienic ≥ 60%) but
 - **Food (17):** well-fed drones fly faster.
 - **Relations (4):** mating creates friendships and can end rivalries.
 - **Easter eggs (15):** a legendary DCA hidden on the mountain, found only by following drones at the right time.
+
+### 22.10 Kin bond lifecycle and replacement
+
+**Two kinds of kin bond**
+| Bond | Created when | Limit |
+|---|---|---|
+| **Queen bond** | Your queen mates: all her father hives bond with your hive | All fathers of the current queen (usually 4–7 hives, because max 3 drones per hive) |
+| **Father bond** | Your drones father another hive's queen | Max **5 active** |
+
+**A bond belongs to a queen, not to a hive.** It follows the queen's genes:
+
+```
+Your queen mates ──► queen bonds with her father hives (active)
+        │
+   succession: new queen hatches, old queen swarms
+        │
+        ├── OLD queen's bonds MOVE with her to the new ally hive (her genes go with her)
+        │      → your hive is no longer locked with those fathers (fade starts, see below)
+        │
+        └── NEW queen mates ──► new queen bonds with her own father hives
+```
+
+| Event | What happens to bonds |
+|---|---|
+| **Succession (swarm)** | Old queen's bonds move to the ally hive she founds. Your hive: old bonds fade, new queen's bonds start |
+| **Queen dies** (predator, disease, old age) | Her bonds fade. Emergency queen is raised → her mating creates new bonds |
+| **Other hive's queen dies or is replaced** | Your father bond with that hive fades |
+| **Your drones win a mating while you already have 5 father bonds** | You must **release one** father bond within 1 game day (your choice – a thinking decision). If you don't choose, the **oldest** is released |
+| **Hive destroyed / absconds** | Bonds stay with the queen; the swarm keeps them in its new home |
+| **Player turns "Let my drones fly" off** | No new father bonds; existing ones stay until they end naturally |
+
+**Fading (no surprise betrayal)**
+1. Bond ends → **fade period of 1 game season (1 real week)**.
+2. During the fade: still **no attacks** between the two hives; trade and dances still work.
+3. After the fade: relation becomes **+30 "old kin"** (friendly, but no longer locked) and then follows normal relation rules (section 4.4).
+4. Both players are notified when a fade starts and ends.
+
+**Why this works**
+- Bonds can't be farmed: they always end with the queen, and new ones need a real mating with real requirements.
+- Rivals can't use a bond as a trick to attack by surprise: the fade period protects both sides.
+- Family history is never lost: every bond, past and present, is kept in the family tree.
+
+
+---
+
+## 23. Seasons and day/night cycle
+
+### 23.1 Time scale
+| Game time | Real time |
+|---|---|
+| 1 game day (day + night) | **2 real hours** |
+| 1 game season (~84 game days) | **1 real week** |
+| 1 game year (4 seasons) | **1 real month** |
+
+Bee biology in game days (same numbers as real bees):
+| Event | Game days | Real time |
+|---|---|---|
+| Worker egg → adult | 21 | ~42 hours |
+| Queen egg → adult | 16 | ~32 hours |
+| Drone egg → adult | 24 | ~48 hours |
+| Summer worker lifespan | ~42 | ~3.5 days |
+| Winter bee lifespan | ~150 | lasts the whole winter week |
+| Queen ready to mate | 5–6 after hatching | ~10–12 hours |
+| Queen fails if unmated | ~21 | ~42 hours |
+| Queen lifespan | 2–5 game years | 2–5 real months (unless replaced) |
+
+Why 2-hour days: every player, in every time zone, sees dawn, noon, dusk and night several times in a normal play session.
+
+**The whole world shares one clock** (same season, same time of day for everyone), so multiplayer events, matings and disasters happen together.
+
+### 23.2 Day/night cycle
+| Phase | Share of the day (summer → winter) | What happens |
+|---|---|---|
+| **Dawn** | short | Dew shows spider webs; cool air; first foragers warm up by shivering; some flowers open (e.g. morning glory) |
+| **Morning** | long | Main nectar flow begins; sun low → long shadows help spot birds; waggle dances point by the morning sun |
+| **Noon** | medium | Hottest; most flowers open; UV strongest (best time to see nectar guides); water fetching on hot days |
+| **Afternoon** | long | Some flowers close; wind often rises; dances must account for the sun having moved |
+| **Dusk** | short | Foragers return; frogs and evening flowers (e.g. evening primrose) appear |
+| **Night** | summer short, winter long | Bees don't fly. **Hive time:** build comb, ripen honey, nurse, plan. Night predators: skunk, moths, frogs at entrance |
+
+- Day length changes by season: **long summer days, short winter days** (more hive time, less foraging time).
+- **Flower clock:** each flower species opens and gives nectar at certain times (real). Learning it is part of the codex.
+- **Sun compass:** the sun moves across the sky, so a dance done at 9:00 points differently from one done at 15:00 for the same flower. Bees (and good players) correct for it.
+- **Moon:** phases follow the **real lunar calendar**; full-moon nights are brighter (Moonlight Bee Easter egg, hawkmoths).
+- **Stars and sky:** clear nights get colder; clouds keep nights warmer (a weather sign).
+
+### 23.3 Seasons
+| | 🌸 Spring | ☀️ Summer | 🍂 Autumn | ❄️ Winter |
+|---|---|---|---|---|
+| **Flowers** | Willow, dandelion, fruit blossom, crocus | Clover, lavender, sunflower, linden, wildflowers | Heather, ivy, goldenrod, late asters | Almost none (greenhouse, rare winter flowers) |
+| **Weather** | Mixed, late frosts, rain showers | Warm, heat waves, thunderstorms, drought | Cooler, storms, fog | Cold, snow, a few warm days |
+| **Colony** | Fast build-up, queen lays most eggs, drones raised | Peak population, honey flow | Population shrinks, **drones expelled**, long-lived winter bees raised | **Winter cluster**: bees shiver to keep the queen warm, eat stored honey |
+| **Events** | **Swarming season**, queen succession, **mating flights** (DCAs active) | Patch fights, mating flights, super blooms | **Robbing season**, **hornet season**, moth night | Survival; **cleansing flights** on warm days; planning |
+| **Danger** | Late frost, chilled brood | Birds, dragonflies, heat, fire | Hornets, wasps, robbers | Starvation, cold, mice, woodpeckers |
+| **Main decision** | Grow fast vs. prepare for swarming | Store honey vs. expand territory | Defend, feed winter bees, store good honey | Keep enough honey, keep warm |
+
+**Season transitions** are gradual (last game days of a season blend into the next), with natural signs: first frost, leaf colour, first drones flying, first snowdrop.
+
+### 23.4 What changes with seasons
+- **The world looks different:** leaves, colours, snow, flowers, light angle.
+- **The map changes:** frozen pond becomes walkable for predators, flooded meadows in spring, dry grass in late summer.
+- **Rules change:**
+  - Mating flights only in spring–summer (drones exist only then).
+  - Robbing raids easier in autumn (dearth period, R3).
+  - In winter, hives can't be raided by players (bees in cluster), but predators (mice, woodpeckers) still threaten.
+- **Health:** mites peak in late summer/autumn; Nosema and dysentery in winter; chalkbrood in damp spring.
+
+### 23.5 New players in any season
+Because the world shares one season, a new player may start in winter. To keep it fair:
+- The founding swarm (entry trial, section 16) starts with **enough honey to survive the first winter**.
+- New hives are protected (3-day shield, section 4.3) and in winter can't be raided anyway.
+- The tutorial adapts to the season (winter: learn the hive, the dance and the codex; spring: learn flying and foraging).
+
+### 23.6 Ties to other systems
+- **Food (17):** each season has different flowers; early-spring pollen is critical.
+- **Health (18):** seasonal disease patterns.
+- **Predators (19):** seasonal and day/night predators.
+- **Weather (20):** seasonal weather and disasters.
+- **Mating (22):** only in spring–summer, in good weather, during daylight.
+- **Easter eggs (15):** season eggs, real solstice and real full-moon eggs.
+- **Swarm Storm (13):** each arena match has a fixed time of day and season (rotating weekly).
